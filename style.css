@@ -207,7 +207,7 @@ footer {
 
 @media (max-width: 768px) {
 
-    .navbar {
+    /* .navbar {
         flex-direction: column;
         gap: 20px;
     }
@@ -220,12 +220,13 @@ footer {
 
     .nav-links a {
         font-size: 14px;
-    }
+    } */
 
     .hero {
         flex-direction: column;
         align-items: flex-start;
-        padding-top: 45px;
+        gap: 35px;
+        padding: 45px 6% 55px;
     }
 
     .hero-image {
@@ -233,6 +234,30 @@ footer {
         max-width: 100%;
         height: 400px;
     }
+
+    .hero-text h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+    .hero-text > p:first-child {
+    font-size: 12px;
+    letter-spacing: 3px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+    .hero-text > p:nth-of-type(2) {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+    .hero-button {
+    padding: 15px 25px;
+    font-size: 15px;
+}
 
     .explore-grid {
         grid-template-columns: 1fr;
@@ -255,17 +280,26 @@ footer {
     cursor: pointer;
 }
 
+
 /* MOBILE NAVIGATION */
 
 @media (max-width: 768px) {
 
     .navbar {
         flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
         position: relative;
+        padding: 18px 6%;
+    }
+
+    .logo {
+        font-size: 34px;
     }
 
     .menu-toggle {
         display: block;
+        font-size: 28px;
     }
 
     .nav-links {
@@ -277,13 +311,19 @@ footer {
         background-color: #FFF9F5;
         flex-direction: column;
         align-items: center;
-        padding: 25px;
-        gap: 25px;
-        z-index: 10;
+        gap: 18px;
+        padding: 25px 20px;
+        border-bottom: 1px solid #E8D2CA;
+        box-shadow: 0 12px 20px rgba(36, 6, 10, 0.08);
+        z-index: 100;
     }
 
     .nav-links.active {
         display: flex;
+    }
+
+    .nav-links a {
+        font-size: 16px;
     }
 }
 
@@ -753,7 +793,10 @@ footer {
     }
 }
 
-/* MOBILE FILE FOLDER EXPLORE */
+
+/* ==================================
+   MOBILE FILE FOLDER EXPLORE
+================================== */
 
 .mobile-explore {
     display: none;
@@ -761,15 +804,15 @@ footer {
 
 @media (max-width: 768px) {
 
-    /* Hide the original Explore section on mobile */
+    /* SECTION LAYOUT */
+
     .explore {
         display: none;
     }
 
-    /* Show our new folder section */
     .mobile-explore {
         display: block;
-        padding: 60px 20px 30px;
+        padding: 40px 20px 30px;
         background-color: #FFF9F5;
     }
 
@@ -780,22 +823,46 @@ footer {
         text-align: center;
     }
 
+    /* FOLDER STACK */
+
     .folder-stack {
         position: relative;
-        padding-top: 15px;
+        padding-top: 40px;
     }
 
-    /* General folder styling */
     .folder {
-        position: relative;
+        position: sticky;
         border-radius: 0 18px 18px 18px;
         padding: 35px 25px;
-        min-height: 300px;
-        margin-bottom: 35px;
+        min-height: 400px;
+        margin-bottom: 56px;
         box-shadow: 0 12px 30px rgba(36, 6, 10, 0.12);
+        transition: transform 0.3s ease;
     }
 
-    /* The little tab sticking out */
+    .folder:last-child {
+        margin-bottom: 0;
+    }
+
+    /* STICKY STACK POSITIONS */
+
+    .folder-one {
+        top: 110px;
+        z-index: 1;
+    }
+
+    .folder-two {
+        top: 145px;
+        z-index: 2;
+    }
+
+    .folder-three {
+        top: 180px;
+        z-index: 3;
+    }
+
+    /* NUMBERED FOLDER TABS */
+
     .folder-tab {
         position: absolute;
         top: -30px;
@@ -811,7 +878,20 @@ footer {
         color: #24060A;
     }
 
-    /* Folder colours */
+    .folder-one .folder-tab {
+        left: 0;
+    }
+
+    .folder-two .folder-tab {
+        left: 85px;
+    }
+
+    .folder-three .folder-tab {
+        left: 170px;
+    }
+
+    /* FOLDER COLOURS */
+
     .folder-one,
     .folder-one .folder-tab {
         background-color: #F5B49E;
@@ -827,14 +907,15 @@ footer {
         background-color: #F5E2DA;
     }
 
-    /* Folder contents */
+    /* FOLDER CONTENT */
+
     .folder-content {
         padding-top: 25px;
     }
 
     .folder-content h3 {
         font-size: 28px;
-        margin-bottom: 15px;
+        margin-bottom: 18px;
         color: #24060A;
     }
 
@@ -855,70 +936,7 @@ footer {
         font-size: 14px;
     }
 
-}
-
-/* MOBILE FOLDER STACK ANIMATION */
-
-@media (max-width: 768px) {
-
-    .folder-stack {
-        position: relative;
-        padding-top: 40px;
-        /* padding-bottom: 240px;
-        overflow: visible; */
-    }
-
-    .folder {
-        position: sticky;
-        min-height: 350px;
-        margin-bottom: 180px;
-        transition: transform 0.3s ease;
-    }
-
-    /* First folder */
-    .folder-one {
-        top: 110px;
-        z-index: 1;
-    }
-
-    /* Second folder */
-    .folder-two {
-        top: 145px;
-        z-index: 2;
-    }
-
-    /* Third folder */
-    .folder-three {
-        top: 180px;
-        z-index: 3;
-    }
-
-    .folder:last-child {
-        margin-bottom: 0;
-    }
-
-}
-
-
-@media (max-width: 768px) {
-
-    .folder-one .folder-tab {
-        left: 0;
-    }
-
-    .folder-two .folder-tab {
-        left: 85px;
-    }
-
-    .folder-three .folder-tab {
-        left: 170px;
-    }
-
-}
-
-/* IMAGES INSIDE MOBILE FOLDERS */
-
-@media (max-width: 768px) {
+    /* FOLDER IMAGES */
 
     .folder-image {
         width: 100%;
@@ -930,16 +948,13 @@ footer {
         margin-bottom: 20px;
     }
 
-    .folder-content h3 {
-        margin-bottom: 18px;
+    /* PORTFOLIO IMAGE CROPPING */
+
+    .folder-two .folder-image {
+        object-position: center 20%;
     }
 
-    .folder {
-        min-height: 400px;
-    }
-
-} */
-
+}
 
 /* WEB DEVELOPMENT SECTION */
 
@@ -1410,9 +1425,11 @@ footer {
 /* MOVING PHOTO TRACK */
 
 .life-track {
+    --life-gap: 20px;
+
     display: flex;
     width: max-content;
-    gap: 20px;
+    gap: var(--life-gap);
     animation: life-scroll 90s linear infinite;
     will-change: transform;
 }
@@ -1444,7 +1461,7 @@ footer {
 
     to {
         transform: translateX(
-            calc(-50% - 10px)
+            calc(-50% - var(--life-gap) / 2)
         );
     }
 }
@@ -1494,8 +1511,8 @@ footer {
     }
 
     .life-track {
-        gap: 12px;
-        animation-duration: 70s;
+    --life-gap: 12px;
+    animation-duration: 70s;
     }
 
     .life-slide {
@@ -1507,16 +1524,6 @@ footer {
         font-size: 13px;
         margin-top: 35px;
     }
-
-    @keyframes life-scroll {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(calc(-50% - 6px));
-    }
-}
 
 }
 
@@ -1925,39 +1932,6 @@ footer {
     .note-curl {
         transition: none;
     }
-}
-
-
-
-/* ==================================
-   MOBILE LAYOUT REFINEMENTS
-================================== */
-
-@media (max-width: 768px) {
-
-    /* INTRODUCTION */
-
-    .hero {
-        padding-top: 65px;
-        padding-bottom: 70px;
-    }
-
-    .hero h1 {
-        line-height: 1.15;
-        margin-bottom: 24px;
-    }
-
-    .hero p {
-        line-height: 1.85;
-        margin-bottom: 28px;
-    }
-
-    /* PREVENT HORIZONTAL OVERFLOW */
-
-    body {
-        overflow-x: clip;
-    }
-
 }
 
 
