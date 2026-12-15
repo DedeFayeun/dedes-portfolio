@@ -1425,6 +1425,7 @@ footer {
 /* MOVING PHOTO TRACK */
 
 .life-track {
+    --life-slide-width: 260px;
     --life-gap: 20px;
 
     display: flex;
@@ -1452,6 +1453,7 @@ footer {
     object-position: center;
 }
 
+
 /* CONTINUOUS MOVEMENT */
 
 @keyframes life-scroll {
@@ -1461,7 +1463,7 @@ footer {
 
     to {
         transform: translateX(
-            calc(-50% - var(--life-gap) / 2)
+            calc(-8 * (var(--life-slide-width) + var(--life-gap)))
         );
     }
 }
@@ -1511,9 +1513,10 @@ footer {
     }
 
     .life-track {
+    --life-slide-width: 190px;
     --life-gap: 12px;
     animation-duration: 70s;
-    }
+}
 
     .life-slide {
         flex-basis: 190px;
