@@ -1,0 +1,554 @@
+/* WRITING PAGE */
+
+.writing-hero {
+    padding: 90px 10%;
+    text-align: center;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.writing-hero > p:first-child {
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.writing-hero h1 {
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.writing-hero h1 span {
+    color: #D98278;
+    font-style: italic;
+}
+
+.writing-hero > p:nth-of-type(2) {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+/* WRITING HERO BUTTON */
+
+.writing-hero .hero-button {
+    display: inline-block;
+    background-color: #24060A;
+    color: #FFF9F5;
+    padding: 18px 20px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.writing-hero .hero-button:hover {
+    background-color: #8B2635;
+}
+
+/* FEATURED ESSAY */
+
+
+/* FEATURED WRITING — CINEMATIC LETTERBOX */
+
+.featured-writing {
+    display: block;
+    padding: 20px 0 10px;
+    background: transparent;
+}
+
+.featured-label {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #24060A;
+    margin: 0 6% 22px;
+}
+
+.featured-image {
+    display: block;
+    width: 100%;
+    height: 620px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.featured-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.6s ease;
+}
+
+.featured-image:hover img {
+    transform: scale(1.035);
+}
+
+.featured-title {
+    margin: 14px 6% 0;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.featured-title a {
+    color: #24060A;
+    text-decoration: none;
+}
+
+.featured-title span {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 0.55em;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.featured-title a:hover span {
+    transform: translate(4px, -4px);
+}
+
+.writing-cta a {
+    color: #8B1726;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* WRITING COLLECTIONS */
+
+.writing-collections {
+    padding: 75px 6%;
+}
+
+.writing-collections > p {
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.writing-collections h2 {
+    font-size: 40px;
+    margin-bottom: 35px;
+}
+
+.writing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.writing-grid article {
+    padding: 30px;
+    border: 1px solid #E9B7A8;
+    border-radius: 15px;
+}
+
+.writing-grid h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.writing-grid p {
+    line-height: 1.7;
+}
+
+
+
+/* PUBLICATION SLIDING DECK */
+
+.publication-carousel {
+    padding: 90px 0;
+    overflow: hidden;
+    background-color: #FFF9F5;
+}
+
+.publication-heading {
+    padding: 0 6%;
+    margin-bottom: 40px;
+}
+
+.publication-heading span {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #24060A;
+    margin-bottom: 15px;
+}
+
+.publication-heading h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: normal;
+    margin-top: 15px;
+    color: #24060A;
+}
+
+.publication-slider {
+    width: 100%;
+    overflow: hidden;
+}
+
+.publication-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    animation: publication-scroll 55s linear infinite;
+}
+
+
+.publication-card {
+    flex: 0 0 320px;
+    min-height: 480px;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 14px;
+    background-color: #F5E2DA;
+    color: #24060A;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+
+.publication-card:nth-child(even) {
+    background-color: #E9B7A8;
+}
+
+.publication-card:hover {
+    background-color: #E4A99C;
+}
+
+.publication-card span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #8B2635;
+    margin-bottom: 35px;
+}
+
+.publication-card h3 {
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.publication-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.publication-read {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: bold;
+    color: #8B2635;
+}
+
+
+.publication-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.publication-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.publication-content span {
+    margin-bottom: 15px;
+}
+
+.publication-content .publication-read {
+    margin-top: auto;
+}
+
+
+/* INFINITE ANIMATION */
+
+@keyframes publication-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-50% - 10px));
+    }
+}
+
+/* PAUSE WHILE READING */
+
+.publication-slider:hover .publication-track,
+.publication-slider:focus-within .publication-track {
+    animation-play-state: paused;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .publication-carousel {
+        padding: 25px 0 70px;
+    }
+
+    
+.publication-card {
+    flex: 0 0 270px;
+    width: 270px;
+    min-height: 480px;
+    height: auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+    .publication-track {
+        animation-duration: 65s;
+    }
+
+    .publication-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.publication-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.publication-card span {
+    margin-bottom: 15px;
+}
+
+    
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .publication-track {
+        animation: none;
+    }
+
+    .publication-slider {
+        overflow-x: auto;
+    }
+}
+
+
+/* SUBSTACK INVITATION */
+
+.writing-cta {
+    text-align: center;
+    padding: 75px 6%;
+    background-color: #F5E2DA;
+}
+
+.writing-cta h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.writing-cta p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+   .featured-writing {
+    padding: 35px 0 55px;
+}
+
+.featured-label {
+    margin: 0 6% 22px;
+}
+
+.featured-image {
+    height: 420px;
+}
+
+.featured-image img {
+    object-position: center;
+}
+
+    .writing-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.writing-grid article {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 360px;
+    padding: 28px 24px;
+    margin-bottom: -35px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 12px 30px rgba(36, 6, 10, 0.18);
+    background-size: cover;
+    background-position: center;
+}
+
+.writing-grid article:nth-child(1) {
+    background-image:
+        linear-gradient(to top, rgba(36, 6, 10, 0.9), transparent 85%),
+        url("images/musings-preview.jpg");
+    z-index: 1;
+}
+
+.writing-grid article:nth-child(2) {
+    background-image:
+        linear-gradient(to top, rgba(36, 6, 10, 0.9), transparent 85%),
+        url("images/girltalk-preview.jpg");
+    z-index: 2;
+}
+
+.writing-grid article:nth-child(3) {
+    background-image:
+        linear-gradient(to top, rgba(36, 6, 10, 0.9), transparent 85%),
+        url("images/essays-preview.jpg");
+    z-index: 3;
+}
+
+.writing-grid article {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.notification-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #24060A;
+    border-radius: 12px;
+}
+
+.notification-icon img {
+    width: 24px;
+    height: 24px;
+    filter: invert(1);
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    color: #FFF9F5;
+}
+
+.notification-content h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: #FFF9F5;
+}
+
+.notification-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 249, 245, 0.9);
+}
+
+.notification-time {
+    flex-shrink: 0;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #FFF9F5;
+}
+
+.writing-grid article:first-child .notification-content h3,
+.writing-grid article:first-child .notification-content p,
+.writing-grid article:first-child .notification-time {
+    color: #24060A;
+}
+
+    .writing-hero {
+        padding: 60px 6%;
+    }
+
+    .writing-collections h2 {
+        font-size: 32px;
+    }
+}
+
+
+/* WRITING PAGE — FLOATING MOBILE HEADER */
+
+@media (max-width: 768px) {
+    header {
+        position: fixed;
+        top: 12px;
+        left: 3%;
+        width: 94%;
+        margin: 0;
+        z-index: 1000;
+
+        background: rgba(255, 249, 245, 0.82);
+        border: 1px solid rgba(232, 210, 202, 0.55);
+        border-radius: 22px;
+        box-shadow: 0 8px 30px rgba(36, 6, 10, 0.08);
+
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+
+        transition: transform 0.35s ease;
+        will-change: transform;
+    }
+
+    header.header-hidden {
+        transform: translateY(calc(-100% - 20px));
+    }
+
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .logo,
+    .menu-toggle,
+    .nav-links a {
+        color: #24060A;
+    }
+
+    .nav-links {
+        background: rgba(255, 249, 245, 0.97);
+        border-radius: 0 0 18px 18px;
+        overflow: hidden;
+    }
+
+    body {
+        padding-top: 95px;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    header {
+        transition: none;
+    }
+}

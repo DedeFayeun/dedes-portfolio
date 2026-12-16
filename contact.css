@@ -1,0 +1,259 @@
+/* ==================================
+   CONTACT PAGE
+================================== */
+
+/* CONTACT HERO */
+
+.contact-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding: 100px 10%;
+    background-color: #FFF9F5;
+}
+
+.contact-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    font-weight: bold;
+    color: #8B1726;
+    margin-bottom: 25px;
+}
+
+.contact-text h1 {
+    font-size: clamp(55px, 7vw, 100px);
+    font-weight: normal;
+    letter-spacing: -3px;
+    color: #24060A;
+    margin-bottom: 30px;
+}
+
+.contact-text h1 span {
+    color: #D98278;
+}
+
+.contact-text p {
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #67454A;
+    margin-bottom: 18px;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 16px 32px;
+    background-color: #24060A;
+    color: #FFF9F5;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.contact-button:hover {
+    background-color: #8B1726;
+    transform: translateY(-3px);
+}
+
+
+/* CONTACT IMAGE */
+
+.contact-image {
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #F5E2DA;
+}
+
+.contact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+}
+
+
+/* SOCIAL LINKS SECTION */
+
+.contact-connect {
+    padding: 100px 10% 120px;
+    background-color: #F5E2DA;
+}
+
+.contact-connect-heading {
+    margin-bottom: 55px;
+}
+
+.contact-connect-heading > span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #8B1726;
+    margin-bottom: 20px;
+}
+
+.contact-connect-heading h2 {
+    max-width: 650px;
+    font-size: clamp(35px, 4vw, 55px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: #24060A;
+}
+
+.contact-links {
+    border-top: 1px solid #D7A69C;
+}
+
+.contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 35px 10px;
+    text-decoration: none;
+    border-bottom: 1px solid #D7A69C;
+    transition: padding 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.contact-link:hover {
+    padding-left: 25px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-link > div > span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #8B1726;
+    margin-bottom: 12px;
+}
+
+.contact-link h3 {
+    font-size: 30px;
+    font-weight: normal;
+    color: #24060A;
+    margin-bottom: 8px;
+}
+
+.contact-link p {
+    font-size: 15px;
+    color: #67454A;
+}
+
+.contact-arrow {
+    font-size: 30px;
+    color: #8B1726;
+    transition: transform 0.3s ease;
+}
+
+.contact-link:hover .contact-arrow {
+    transform: translate(5px, -5px);
+}
+
+
+/* ==================================
+   CONTACT MOBILE RESPONSIVENESS
+================================== */
+
+@media (max-width: 768px) {
+
+    .contact-hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 75px 24px;
+    }
+
+    .contact-text h1 {
+        font-size: 60px;
+        letter-spacing: -2px;
+    }
+
+    .contact-text p {
+        font-size: 15px;
+    }
+
+    .contact-image {
+        height: 420px;
+    }
+
+    .contact-connect {
+        padding: 80px 24px 90px;
+    }
+
+    .contact-connect-heading {
+        margin-bottom: 40px;
+    }
+
+    .contact-connect-heading h2 {
+        font-size: 36px;
+    }
+
+    .contact-link {
+        padding: 28px 5px;
+    }
+
+    .contact-link h3 {
+        font-size: 26px;
+    }
+
+    .contact-link p {
+        font-size: 14px;
+    }
+
+    .contact-arrow {
+        font-size: 25px;
+    }
+
+}
+
+
+/* CONTACT PAGE — STATIC MOBILE HEADER */
+
+@media (max-width: 768px) {
+    header {
+        position: relative;
+        width: 94%;
+        margin: 12px auto 0;
+        z-index: 1000;
+
+        background: rgba(255, 249, 245, 0.82);
+        border: 1px solid rgba(232, 210, 202, 0.55);
+        border-radius: 22px;
+        box-shadow: 0 8px 30px rgba(36, 6, 10, 0.08);
+
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    header:has(.nav-links.active) {
+    border-radius: 22px;
+    overflow: hidden;
+    background: #FFF9F5;
+}
+
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .logo,
+    .menu-toggle,
+    .nav-links a {
+        color: #24060A;
+    }
+
+    .nav-links {
+        background: rgba(255, 249, 245, 0.97);
+        border-radius: 0 0 18px 18px;
+        overflow: hidden;
+    }
+}

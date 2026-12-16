@@ -134,3 +134,75 @@ if (portfolioRevealItems.length > 0) {
         });
     }
 }
+
+
+
+/* HOME PAGE — SMART MOBILE HEADER */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector("header");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    
+    // Run only on Home and Portfolio
+    const isHome = document.querySelector("#home");
+    const isPortfolio = document.querySelector(".portfolio-hero");
+    const isWriting = document.querySelector(".writing-hero");
+
+    if ((!isHome && !isPortfolio && !isWriting) || !header) return;
+
+
+
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+        if (window.innerWidth > 768) return;
+
+        const currentScrollY = window.scrollY;
+
+        // Keep header visible when menu is open
+        if (navLinks?.classList.contains("active")) {
+            header.classList.remove("header-hidden");
+            lastScrollY = currentScrollY;
+            return;
+        }
+
+        // Always show header near the top
+        if (currentScrollY < 100) {
+            header.classList.remove("header-hidden");
+        }
+        // Hide when scrolling down
+        else if (currentScrollY > lastScrollY + 5) {
+            header.classList.add("header-hidden");
+        }
+        // Reveal when scrolling up
+        else if (currentScrollY < lastScrollY - 5) {
+            header.classList.remove("header-hidden");
+        }
+
+        lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    // Keep header visible when opening navigation
+    menuToggle?.addEventListener("click", () => {
+        header.classList.remove("header-hidden");
+    });
+
+    // Reset header on desktop
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+            header.classList.remove("header-hidden");
+        }
+    });
+});
+
+const exploreButton = document.getElementById("explore-button");
+
+if (exploreButton) {
+    exploreButton.addEventListener("click", function () {
+        this.href = window.innerWidth <= 768
+            ? "#explore-mobile"
+            : "#about";
+    });
+}

@@ -1,0 +1,437 @@
+/* ABOUT PAGE */
+
+.about-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 80px 6%;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text > p:first-child {
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.about-text h1 {
+    font-size: 60px;
+    margin-bottom: 25px;
+}
+
+.about-text h1 span {
+    color: #D98278;
+    font-style: italic;
+}
+
+.about-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-text > p:first-child {
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.about-image {
+    flex: 1;
+    max-width: 450px;
+    height: 500px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+}
+
+/* INTERESTS */
+
+.about-interests {
+    padding: 70px 6%;
+    background-color: #F5E2DA;
+}
+
+.about-interests > p {
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.about-interests h2 {
+    font-size: 40px;
+    margin-bottom: 35px;
+}
+
+/* MAGAZINE STACK */
+
+.magazine-section {
+    width: 100%;
+    padding: 45px 0 20px;
+}
+
+.magazine-stack {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 430px;
+    margin: 0 auto;
+    perspective: 1200px;
+}
+
+/* SHARED MAGAZINE STYLING */
+
+.magazine {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 290px;
+    height: 380px;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    border: 1px solid rgba(36, 6, 10, 0.12);
+    border-radius: 2px;
+
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+
+    box-shadow: 0 15px 35px rgba(36, 6, 10, 0.18);
+
+    transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    opacity 0.5s ease;
+}
+
+/* INDIVIDUAL MAGAZINE COVERS */
+
+.magazine-writing {
+    z-index: 3;
+    background: #24060A;
+    color: #FFF9F5;
+
+    transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+.magazine-technology {
+    z-index: 2;
+    background: #FFF9F5;
+    color: #24060A;
+
+    transform: translate(-50%, -50%) rotate(6deg);
+}
+
+.magazine-culture {
+    z-index: 1;
+    background: #D98278;
+    color: #24060A;
+
+    transform: translate(-50%, -50%) rotate(-9deg);
+}
+
+/* MAGAZINE COVER PHOTOGRAPHS */
+
+.magazine {
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.magazine-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* DARK GRADIENT FOR TEXT READABILITY */
+
+.magazine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 5, 8, 0.48) 0%,
+        rgba(20, 5, 8, 0.08) 35%,
+        rgba(20, 5, 8, 0.15) 60%,
+        rgba(20, 5, 8, 0.72) 100%
+    );
+
+    z-index: -1;
+}
+
+/* TEXT OVER THE PHOTOGRAPHS */
+
+.magazine-topline,
+.magazine-title,
+.magazine-bottomline {
+    position: relative;
+    z-index: 1;
+    color: #FFF9F5;
+}
+
+.magazine-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.magazine-topline,
+.magazine-bottomline {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* MAGAZINE TYPOGRAPHY */
+
+.magazine-topline {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.magazine-title {
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.magazine-bottomline {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* DESKTOP HOVER — FAN OUT HORIZONTALLY */
+
+@media (hover: hover) and (min-width: 769px) {
+
+    .magazine-stack:hover .magazine-writing {
+        transform: translate(calc(-50% - 290px), -50%) rotate(-7deg);
+    }
+
+    .magazine-stack:hover .magazine-technology {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    .magazine-stack:hover .magazine-culture {
+        transform: translate(calc(-50% + 290px), -50%) rotate(7deg);
+    }
+
+    .magazine:hover {
+        box-shadow: 0 25px 45px rgba(36, 6, 10, 0.25);
+    }
+}
+
+/* MAGAZINE DESCRIPTION */
+
+.magazine-description {
+    max-width: 560px;
+    margin: 45px auto 0;
+    text-align: center;
+    color: #24060A;
+}
+
+.magazine-description h3 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.magazine-description p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* ABOUT PAGE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .about-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 35px;
+        padding: 50px 6% 50px;
+    }
+
+    .about-image {
+        width: 100%;
+        max-width: 100%;
+        height: 400px;
+    }
+
+    .about-text p:not(:first-child) {
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .about-text h1 {
+        font-size: 43px;
+    }
+
+    .about-interests {
+        padding: 45px 6% 60px;
+    }
+
+    
+    
+/* MAGAZINE STACK — MOBILE */
+
+.magazine-section {
+    padding: 25px 0 10px;
+}
+
+.magazine-stack {
+    height: 360px;
+    overflow: hidden;
+}
+
+.magazine {
+    width: min(230px, 75vw);
+    height: 310px;
+    padding: 20px;
+}
+
+/* MAGAZINE OPENING ANIMATION */
+
+@keyframes magazine-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* SLIDE MAGAZINES APART */
+
+.magazine-stack.is-open {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    padding: 20px 12px;
+    scrollbar-width: none;
+}
+
+.magazine-stack.is-open::-webkit-scrollbar {
+    display: none;
+}
+
+.magazine-stack.is-open .magazine {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: 0 0 min(230px, 75vw);
+    transform: none;
+    scroll-snap-align: center;
+
+    animation: magazine-reveal 0.65s ease-out both;
+}
+
+/* STAGGER THE MAGAZINES */
+
+.magazine-stack.is-open .magazine:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.magazine-stack.is-open .magazine:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+/* MOBILE MAGAZINE TYPOGRAPHY */
+
+.magazine-title {
+    font-size: 26px;
+}
+
+.magazine-description {
+    margin-top: 25px;
+    padding: 0 5px;
+}
+
+.magazine-description h3 {
+    font-size: 24px;
+}
+
+.magazine-description p {
+    font-size: 16px;
+}
+
+}
+
+
+/* ABOUT PAGE — MOBILE CAPSULE HEADER */
+
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 0;
+    }
+
+    header {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 94%;
+        margin: 12px auto 0;
+        z-index: 100;
+
+        background: rgba(255, 249, 245, 0.82);
+        border: 1px solid rgba(232, 210, 202, 0.55);
+        border-radius: 22px;
+
+        box-shadow: 0 8px 30px rgba(36, 6, 10, 0.08);
+
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    header:has(.nav-links.active) {
+    border-radius: 22px;
+    overflow: hidden;
+    background: #FFF9F5;
+    }
+
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .logo,
+    .menu-toggle {
+        color: #24060A;
+    }
+
+    .nav-links {
+        background: rgba(255, 249, 245, 0.97);
+        border-radius: 0 0 18px 18px;
+        overflow: hidden;
+    }
+
+    .nav-links a {
+        color: #24060A;
+    }
+}
