@@ -8,6 +8,7 @@
     <title>Contact | Déde</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="contact.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="script.js" defer></script>
 
 </head>
@@ -139,6 +140,45 @@
     <footer>
         <p>© 2026 Déde. Made with love.</p>
     </footer>
+
+
+<!-- CONTACT PAGE — LIQUID GLASS NAVIGATION -->
+
+<nav class="contact-glass-dock"
+     aria-label="Explore Déde's World">
+
+    <a href="index.html" class="dock-link">
+        <i data-lucide="house" aria-hidden="true"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="about.html" class="dock-link">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+        <span>About</span>
+    </a>
+
+    <a href="writing.html" class="dock-link">
+        <i data-lucide="book-open" aria-hidden="true"></i>
+        <span>Writing</span>
+    </a>
+
+    <a href="portfolio.html" class="dock-link">
+        <i data-lucide="briefcase-business" aria-hidden="true"></i>
+        <span>Portfolio</span>
+    </a>
+
+    <a href="contact.html"
+       class="dock-link active"
+       aria-current="page">
+        <i data-lucide="mail" aria-hidden="true"></i>
+        <span>Contact</span>
+    </a>
+
+</nav>
+
+<script>
+    lucide.createIcons();
+</script>
 
 </body>
 </html>

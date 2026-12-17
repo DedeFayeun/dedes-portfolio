@@ -308,11 +308,11 @@
 }
 
 
-    .publication-track {
+.publication-track {
         animation-duration: 65s;
-    }
+}
 
-    .publication-card h3 {
+.publication-card h3 {
     font-size: 22px;
     margin-bottom: 12px;
 }
@@ -325,6 +325,12 @@
 
 .publication-card span {
     margin-bottom: 15px;
+}
+
+.publication-read {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
 }
 
 header:has(.nav-links.active) {
@@ -396,17 +402,19 @@ header:has(.nav-links.active) {
 }
 
 .writing-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
+    display: block;
+    position: relative;
+    padding-top: 10px;
+    padding-bottom: 100px;
 }
 
 .writing-grid article {
-    position: relative;
+    position: sticky;
     display: flex;
     align-items: flex-end;
     min-height: 360px;
     padding: 28px 24px;
-    margin-bottom: -35px;
+    margin-bottom: -56px;
     border-radius: 22px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -414,6 +422,19 @@ header:has(.nav-links.active) {
     background-size: cover;
     background-position: center;
 }
+
+.writing-grid article:nth-child(1) {
+    top: 110px;
+}
+
+.writing-grid article:nth-child(2) {
+    top: 145px;
+}
+
+.writing-grid article:nth-child(3) {
+    top: 180px;
+}
+
 
 .writing-grid article:nth-child(1) {
     background-image:

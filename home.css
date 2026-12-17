@@ -381,7 +381,9 @@
 
 .life-carousel {
     width: 100%;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding: 25px 0 35px;
 }
 
 /* MOVING PHOTO TRACK */
@@ -406,6 +408,46 @@
     border-radius: 12px;
     background-color: #F5E2DA;
 }
+
+/* LIFE, LATELY — POLAROID LIFT */
+
+.life-slide {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.life-slide.polaroid-active .life-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* LIFE, LATELY — POLAROID CAPTION */
+
+.life-caption {
+    position: absolute;
+    bottom: -42px;
+    left: 0;
+    width: 100%;
+    padding: 12px 10px;
+    background: #FFF9F5;
+    color: #24060A;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.life-slide.polaroid-active {
+    transform: translateY(-15px) rotate(-2deg);
+    box-shadow: 0 18px 35px rgba(36, 6, 10, 0.2);
+    z-index: 5;
+    overflow: visible;
+    position: relative;
+}
+
 
 .life-slide img {
     display: block;

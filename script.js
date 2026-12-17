@@ -206,3 +206,76 @@ if (exploreButton) {
             : "#about";
     });
 }
+
+
+/* CONTACT PAGE — LIQUID GLASS DOCK REVEAL */
+
+const contactDock = document.querySelector(".contact-glass-dock");
+const contactFooter = document.querySelector("body:has(.contact-glass-dock) footer");
+
+if (contactDock && contactFooter) {
+    const dockObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                contactDock.classList.toggle(
+                    "is-visible",
+                    entry.isIntersecting
+                );
+            });
+        },
+        {
+            threshold: 0.1
+        }
+    );
+
+    dockObserver.observe(contactFooter);
+}
+
+
+/* WRITING PAGE — MOBILE CAROUSEL PAUSE */
+
+const publicationSlider = document.querySelector(".publication-slider");
+const publicationTrack = document.querySelector(".publication-track");
+
+if (publicationSlider && publicationTrack) {
+    let resumeTimer;
+
+    publicationSlider.addEventListener("touchstart", () => {
+        if (window.innerWidth > 768) return;
+
+        clearTimeout(resumeTimer);
+        publicationTrack.style.animationPlayState = "paused";
+    }, { passive: true });
+
+    publicationSlider.addEventListener("touchend", () => {
+        if (window.innerWidth > 768) return;
+
+        clearTimeout(resumeTimer);
+
+        resumeTimer = setTimeout(() => {
+            publicationTrack.style.animationPlayState = "running";
+        }, 3000);
+    }, { passive: true });
+}
+
+
+// LIFE, LATELY — POLAROID INTERACTION
+
+const lifeTrack = document.querySelector(".life-track");
+
+document.querySelectorAll(".life-slide").forEach((photo) => {
+    photo.addEventListener("click", () => {
+        const wasOpen = photo.classList.contains("polaroid-active");
+
+        document.querySelectorAll(".life-slide").forEach((slide) => {
+            slide.classList.remove("polaroid-active");
+        });
+
+        if (!wasOpen) {
+            photo.classList.add("polaroid-active");
+            lifeTrack.style.animationPlayState = "paused";
+        } else {
+            lifeTrack.style.animationPlayState = "running";
+        }
+    });
+});
