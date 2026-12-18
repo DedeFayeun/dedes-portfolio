@@ -402,6 +402,6 @@ if (bookIntro) {
 
         setTimeout(() => {
             bookIntro.classList.add("is-finished");
-        }, 1450);
+        }, 1800);
     }
 }
