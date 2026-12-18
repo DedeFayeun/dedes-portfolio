@@ -386,22 +386,39 @@ if (scrollRevealHeadings.length > 0) {
 
 // MOBILE BOOK CHAPTER OPENING
 
+// MOBILE BOOK CHAPTER OPENING — FIRST VISIT ONLY
+
 const bookIntro = document.querySelector(".book-intro");
 
 if (bookIntro) {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (reducedMotion) {
+    let hasVisited = false;
+
+    try {
+        hasVisited = localStorage.getItem("dede-intro-seen") === "true";
+    } catch (error) {
+        hasVisited = false;
+    }
+
+    if (!isMobile || reducedMotion || hasVisited) {
         bookIntro.classList.add("is-finished");
     } else {
         setTimeout(() => {
             bookIntro.classList.add("is-turning");
-        }, 450);
+        }, 1100);
 
         setTimeout(() => {
             bookIntro.classList.add("is-finished");
-        }, 1800);
+
+            try {
+                localStorage.setItem("dede-intro-seen", "true");
+            } catch (error) {
+                // Continue normally if browser storage is unavailable.
+            }
+        }, 2450);
     }
 }
