@@ -14,6 +14,19 @@ menuToggle.addEventListener("click", function() {
 
 });
 
+// CLOSE MOBILE MENU WHEN TAPPING OUTSIDE
+
+document.addEventListener("click", (event) => {
+    if (
+        navLinks.classList.contains("active") &&
+        !event.target.closest(".navbar")
+    ) {
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+});
+
 
 const navItems = document.querySelectorAll(".nav-links a");
 
@@ -51,21 +64,27 @@ if (magazineStack) {
     const descriptionText = document.getElementById("magazineDescriptionText");
 
     const magazineContent = {
-        writing: {
-            title: "Writing",
-            description: "A home for thoughts, experiences and my documentation of life's micro expressions."
-        },
+    writing: {
+        title: "Writing",
+        description: "A home for thoughts, experiences and my documentation of life's micro expressions.",
+        linkText: "Explore Writing",
+        link: "writing.html"
+    },
 
-        technology: {
-            title: "Technology",
-            description: "Exploring web development, digital experiences and creative possibilities."
-        },
+    technology: {
+        title: "Technology",
+        description: "Exploring web development and digital experiences.",
+        linkText: "Explore Technology",
+        link: "portfolio.html#digital-experiences"
+    },
 
-        culture: {
-            title: "Culture & Style",
-            description: "Finding inspiration in fashion, beauty, art and Africa's evolving culture."
-        }
-    };
+    culture: {
+        title: "Culture & Style",
+        description: "Finding inspiration in fashion, beauty, art and Africa's evolving culture.",
+        linkText: "Explore Culture & Style",
+        link: "https://www.instagram.com/dedeswurld/"
+    }
+};
 
     magazines.forEach((magazine) => {
         magazine.addEventListener("click", () => {
@@ -89,8 +108,14 @@ if (magazineStack) {
                 selectedMagazine = "culture";
             }
 
-            descriptionTitle.textContent = magazineContent[selectedMagazine].title;
-            descriptionText.textContent = magazineContent[selectedMagazine].description;
+            const selectedContent = magazineContent[selectedMagazine];
+const magazineLink = document.getElementById("magazineExploreLink");
+
+descriptionTitle.textContent = selectedContent.title;
+descriptionText.textContent = selectedContent.description;
+
+magazineLink.textContent = selectedContent.linkText;
+magazineLink.href = selectedContent.link;
 
             magazines.forEach((item) => {
                 item.setAttribute("aria-pressed", String(item === magazine));
@@ -98,6 +123,31 @@ if (magazineStack) {
         });
     });
 }
+
+// RESTACK MAGAZINES WHEN LEAVING THE SECTION UPWARD
+
+let previousMagazineScrollY = window.scrollY;
+
+window.addEventListener("scroll", () => {
+    if (window.innerWidth > 768) return;
+
+    const currentScrollY = window.scrollY;
+    const magazineSection = document.querySelector(".about-interests");
+
+    if (!magazineSection || !magazineStack) return;
+
+    const sectionTop = magazineSection.getBoundingClientRect().top;
+
+    if (
+        currentScrollY < previousMagazineScrollY &&
+        sectionTop > window.innerHeight
+    ) {
+        magazineStack.classList.remove("is-open");
+        magazineStack.scrollLeft = 0;
+    }
+
+    previousMagazineScrollY = currentScrollY;
+}, { passive: true });
 
 
 
@@ -279,3 +329,79 @@ document.querySelectorAll(".life-slide").forEach((photo) => {
         }
     });
 });
+
+// ABOUT PAGE — PORTRAIT REVEAL
+
+const aboutPortrait = document.querySelector(".about-image");
+
+if (aboutPortrait) {
+    if ("IntersectionObserver" in window) {
+        const portraitObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        portraitObserver.observe(aboutPortrait);
+    } else {
+        aboutPortrait.classList.add("is-visible");
+    }
+}
+
+// SHARED EDITORIAL HEADING REVEAL
+
+const scrollRevealHeadings = document.querySelectorAll(".scroll-reveal");
+
+if (scrollRevealHeadings.length > 0) {
+    if ("IntersectionObserver" in window) {
+        const headingObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        scrollRevealHeadings.forEach((heading) => {
+            headingObserver.observe(heading);
+        });
+    } else {
+        scrollRevealHeadings.forEach((heading) => {
+            heading.classList.add("is-visible");
+        });
+    }
+}
+
+// MOBILE BOOK CHAPTER OPENING
+
+const bookIntro = document.querySelector(".book-intro");
+
+if (bookIntro) {
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+        bookIntro.classList.add("is-finished");
+    } else {
+        setTimeout(() => {
+            bookIntro.classList.add("is-turning");
+        }, 450);
+
+        setTimeout(() => {
+            bookIntro.classList.add("is-finished");
+        }, 1450);
+    }
+}

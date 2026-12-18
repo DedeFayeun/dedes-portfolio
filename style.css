@@ -237,3 +237,33 @@ footer a:hover {
     opacity: 0.7;
     text-decoration: underline;
 }
+
+/* PREVENT UNWANTED HORIZONTAL PAGE SCROLLING */
+
+html,
+body {
+    overflow-x: clip;
+}
+
+/* SHARED EDITORIAL SCROLL REVEAL */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
