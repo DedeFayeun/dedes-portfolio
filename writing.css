@@ -119,7 +119,7 @@
 /* WRITING COLLECTIONS */
 
 .writing-collections {
-    padding: 75px 6%;
+    padding: 35px 6% 65px;
 }
 
 .writing-collections > p {
@@ -133,24 +133,172 @@
 }
 
 .writing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 1050px;
+    min-height: 440px;
+    margin: 0 auto;
+    padding-bottom: 0;
 }
 
 .writing-grid article {
-    padding: 30px;
-    border: 1px solid #E9B7A8;
-    border-radius: 15px;
+    display: flex;
+    align-items: flex-start;
+    min-height: 300px;
+    margin-bottom: -65px;
+    padding: 28px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0 22px 22px 22px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 30px rgba(36, 6, 10, 0.18);
 }
 
+@media (min-width: 769px) {
+    .writing-grid article {
+        position: absolute;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        min-height: 360px;
+        margin-bottom: 0;
+        border-top: none;
+        overflow: visible;
+        align-items: center;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+
+    .writing-grid article:nth-child(1) {
+        z-index: 3;
+    }
+
+    .writing-grid article:nth-child(2) {
+        z-index: 2;
+    }
+
+    .writing-grid article:nth-child(3) {
+        z-index: 1;
+    }
+}
+
+@media (min-width: 769px) {
+    .writing-folder-tab {
+        position: absolute;
+        top: -38px;
+        z-index: 5;
+        width: 150px;
+        height: 40px;
+        border: none;
+        border-radius: 14px 14px 0 0;
+        box-shadow: none;
+        background-color: #F5B49E;
+        color: #24060A;
+        font-family: Georgia, serif;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .writing-folder-tab:hover {
+    transform: translateY(-5px);
+    }
+
+    .writing-grid article:nth-child(1) .writing-folder-tab {
+        left: 0;
+    }
+
+    .writing-grid article:nth-child(2) .writing-folder-tab {
+        left: 150px;
+        background-color: #E9B7A8;
+    }
+
+    .writing-grid article:nth-child(3) .writing-folder-tab {
+        left: 300px;
+        background-color: #F5E2DA;
+    }
+
+    .writing-grid h3 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 18px;
+    }
+
+   .writing-grid p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 600px;
+    }
+
+    .writing-folder-image {
+    width: 35%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+    margin-right: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .writing-folder-tab {
+        display: none;
+    }
+
+    .writing-folder-image {
+        display: block;
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+}
+
+@media (min-width: 769px) {
+    .writing-grid article:nth-child(1) {
+        background-image: none;
+        background-color: #F5B49E;
+    }
+
+    .writing-grid article:nth-child(2) {
+        background-image: none;
+        background-color: #E9B7A8;
+    }
+
+    .writing-grid article:nth-child(3) {
+        background-image: none;
+        background-color: #F5E2DA;
+    }
+}
+
+
 .writing-grid h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
     font-size: 25px;
+    line-height: 1.2;
     margin-bottom: 15px;
+    color: #FFF9F5;
 }
 
 .writing-grid p {
+    font-size: 15px;
     line-height: 1.7;
+    color: rgba(255, 249, 245, 0.9);
+}
+
+@media (min-width: 769px) {
+    .writing-grid h3,
+    .writing-grid p,
+    .writing-grid .notification-time {
+        color: #24060A;
+    }
 }
 
 
@@ -375,7 +523,7 @@ header:has(.nav-links.active) {
 
 @media (max-width: 768px) {
 
-   .featured-writing {
+.featured-writing {
     padding: 35px 0 55px;
 }
 
@@ -404,19 +552,19 @@ header:has(.nav-links.active) {
 .writing-grid {
     display: block;
     position: relative;
-    padding-top: 10px;
-    padding-bottom: 100px;
+    padding-top: 40px;
+    padding-bottom: 0;
 }
 
 .writing-grid article {
     position: sticky;
     display: flex;
     align-items: flex-end;
-    min-height: 360px;
+    min-height: 400px;
     padding: 28px 24px;
-    margin-bottom: -56px;
+    margin-bottom: 20px;
     border-radius: 22px;
-    overflow: hidden;
+    overflow: visible;
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 12px 30px rgba(36, 6, 10, 0.18);
     background-size: cover;
@@ -437,30 +585,28 @@ header:has(.nav-links.active) {
 
 
 .writing-grid article:nth-child(1) {
-    background-image:
-        linear-gradient(to top, rgba(36, 6, 10, 0.9), transparent 85%),
-        url("images/musings-preview.jpg");
+    background-image: none;
+    background-color: #F5B49E;
     z-index: 1;
 }
 
 .writing-grid article:nth-child(2) {
-    background-image:
-        linear-gradient(to top, rgba(36, 6, 10, 0.9), transparent 85%),
-        url("images/girltalk-preview.jpg");
+    background-image: none;
+    background-color: #E9B7A8;
     z-index: 2;
 }
 
 .writing-grid article:nth-child(3) {
-    background-image:
-        linear-gradient(to top, rgba(36, 6, 10, 0.9), transparent 85%),
-        url("images/essays-preview.jpg");
+    background-image: none;
+    background-color: #F5E2DA;
     z-index: 3;
 }
 
 .writing-grid article {
     display: flex;
-    align-items: flex-start;
-    gap: 15px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
 }
 
 .notification-icon {
@@ -501,13 +647,13 @@ header:has(.nav-links.active) {
     font-size: 30px;
     line-height: 1.1;
     margin-bottom: 12px;
-    color: #FFF9F5;
+    color: #24060A;;
 }
 
 .notification-content p {
     font-size: 14px;
     line-height: 1.6;
-    color: rgba(255, 249, 245, 0.9);
+    color: #24060A;;
 }
 
 .notification-time {
@@ -516,7 +662,7 @@ header:has(.nav-links.active) {
     font-size: 12px;
     font-weight: 400;
     letter-spacing: 2px;
-    color: #FFF9F5;
+    color: #24060A;
 }
 
 .writing-grid article:first-child .notification-content h3,

@@ -17,20 +17,34 @@ body {
 /* NAVIGATION */
 
 header {
-    width: 100%;
-    border-bottom: 1px solid #E8D2CA;
+    width: 82%;
+    max-width: 11200px;
+    margin: 16px auto 0;
+
+    background: rgba(255, 249, 245, 0.82);
+    border: 1px solid rgba(232, 210, 202, 0.55);
+    border-radius: 22px;
+
+    box-shadow: 0 8px 30px rgba(36, 6, 10, 0.08);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    position: sticky;
+    top: 16px;
+    z-index: 1000;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 6%;
+    padding: 12px 2%;
 }
 
 
 .logo {
-    font-size: 42px;
+    font-size: 34px;
     text-decoration: none;
     color: #24060A;
 }
@@ -40,6 +54,28 @@ header {
     align-items: center;
     list-style: none;
     gap: 20px;
+}
+
+@media (min-width: 769px) {
+    .nav-links a {
+        display: inline-block;
+        transition: transform 0.35s ease;
+        will-change: transform;
+    }
+
+    .nav-links a:hover {
+        translate: 8px 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nav-links a {
+            transition: none;
+        }
+
+        .nav-links a:hover {
+            translate: none;
+        }
+    }
 }
 
 .nav-links a {
@@ -150,7 +186,7 @@ footer {
     align-items: center;
     justify-content: center;
 
-    padding: 10px 20px;
+    padding: 8px 18px;
     border-radius: 30px;
 
     font-size: inherit;
@@ -243,6 +279,7 @@ footer a:hover {
 html,
 body {
     overflow-x: clip;
+    overscroll-behavior-y: none;
 }
 
 /* SHARED EDITORIAL SCROLL REVEAL */

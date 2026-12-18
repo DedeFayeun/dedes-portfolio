@@ -424,16 +424,16 @@
 @media (max-width: 768px) {
 
     body {
-        padding-top: 0;
+        padding-top: 95px;
     }
 
     header {
-        position: relative;
-        top: auto;
-        left: auto;
+        position: fixed;
+        top: 12px;
+        left: 3%;
         width: 94%;
-        margin: 12px auto 0;
-        z-index: 100;
+        margin: 0;
+        z-index: 1000;
 
         background: rgba(255, 249, 245, 0.82);
         border: 1px solid rgba(232, 210, 202, 0.55);
@@ -443,6 +443,12 @@
 
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
+        transition: transform 0.35s ease;
+        will-change: transform;
+    }
+
+    header.header-hidden {
+    transform: translateY(calc(-100% - 20px));
     }
 
     header:has(.nav-links.active) {

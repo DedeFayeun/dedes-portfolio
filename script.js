@@ -195,13 +195,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const navLinks = document.querySelector(".nav-links");
 
     
-    // Run only on Home and Portfolio
+    // Run only on Home About and Portfolio
     const isHome = document.querySelector("#home");
     const isPortfolio = document.querySelector(".portfolio-hero");
     const isWriting = document.querySelector(".writing-hero");
+    const isAbout = document.querySelector(".about-hero");
 
-    if ((!isHome && !isPortfolio && !isWriting) || !header) return;
-
+if ((!isHome && !isPortfolio && !isWriting && !isAbout) || !header) return;
 
 
     let lastScrollY = window.scrollY;
@@ -222,11 +222,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (currentScrollY < 100) {
             header.classList.remove("header-hidden");
         }
-        // Hide when scrolling down
         else if (currentScrollY > lastScrollY + 5) {
             header.classList.add("header-hidden");
         }
-        // Reveal when scrolling up
         else if (currentScrollY < lastScrollY - 5) {
             header.classList.remove("header-hidden");
         }
@@ -251,9 +249,7 @@ const exploreButton = document.getElementById("explore-button");
 
 if (exploreButton) {
     exploreButton.addEventListener("click", function () {
-        this.href = window.innerWidth <= 768
-            ? "#explore-mobile"
-            : "#about";
+    this.href = "#explore-mobile";
     });
 }
 
@@ -364,9 +360,10 @@ if (scrollRevealHeadings.length > 0) {
             (entries, observer) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
-                        observer.unobserve(entry.target);
-                    }
+    entry.target.classList.add("is-visible");
+} else {
+    entry.target.classList.remove("is-visible");
+}
                 });
             },
             {
@@ -422,3 +419,70 @@ if (bookIntro) {
         }, 2450);
     }
 }
+
+// HOME PAGE — DESKTOP FOLDER SWITCHING
+
+const desktopFolders = document.querySelectorAll(
+    ".mobile-explore .folder"
+);
+
+if (desktopFolders.length > 0) {
+    desktopFolders.forEach((folder) => {
+        const tab = folder.querySelector(".folder-tab");
+
+        if (!tab) return;
+
+        tab.addEventListener("click", () => {
+            if (window.innerWidth <= 768) return;
+
+            desktopFolders.forEach((item) => {
+                item.style.zIndex = item === folder ? "3" : "1";
+            });
+        });
+    });
+}
+
+// Desktop navigation scroll dance
+const navDanceLinks = document.querySelectorAll(".nav-links a");
+
+let navDanceTimeout;
+
+window.addEventListener("scroll", () => {
+    if (
+        window.innerWidth <= 768 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    navDanceLinks.forEach((link, index) => {
+        link.style.transform =
+            `translateY(${Math.sin(window.scrollY / 65 + index * 0.8) * 5}px)`;
+    });
+
+    clearTimeout(navDanceTimeout);
+
+    navDanceTimeout = setTimeout(() => {
+        navDanceLinks.forEach((link) => {
+            link.style.transform = "translateY(0)";
+        });
+    }, 150);
+}, { passive: true });
+
+
+// Writing page — desktop folder switching
+const writingFolders = document.querySelectorAll(
+    ".writing-grid article"
+);
+
+writingFolders.forEach((folder) => {
+    const tab = folder.querySelector(".writing-folder-tab");
+
+    if (!tab) return;
+
+    tab.addEventListener("click", () => {
+        if (window.innerWidth <= 768) return;
+
+        writingFolders.forEach((item) => {
+            item.style.zIndex = item === folder ? "3" : "1";
+        });
+    });
+});
