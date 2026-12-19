@@ -516,7 +516,7 @@ if (writingMobileSection && writingMobileGrid) {
         const progress = clamp((100 - sectionTop) / 1100);
 
         const secondProgress = clamp((progress - 0.30) / 0.25);
-        const thirdProgress = clamp((progress - 0.30) / 0.25);
+        const thirdProgress = clamp((progress - 0.35) / 0.25);
 
         // Small initial gaps, calculated from actual folder heights.
         const initialSecond = firstHeight + 16;
