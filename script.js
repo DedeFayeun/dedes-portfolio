@@ -486,3 +486,74 @@ writingFolders.forEach((folder) => {
         });
     });
 });
+
+
+// WRITING PAGE — MOBILE FOLDER STACK
+
+const writingMobileSection = document.querySelector(".writing-collections");
+const writingMobileGrid = document.querySelector(".writing-grid");
+
+if (writingMobileSection && writingMobileGrid) {
+    const folders = [...writingMobileGrid.querySelectorAll("article")];
+    const clamp = (n) => Math.max(0, Math.min(1, n));
+    let frameRequested = false;
+
+    function updateWritingFolders() {
+        frameRequested = false;
+
+        if (window.innerWidth > 768) {
+            folders.forEach((folder) => {
+                folder.style.removeProperty("--folder-position");
+            });
+            return;
+        }
+
+        const sectionTop = writingMobileSection.getBoundingClientRect().top;
+        const firstHeight = folders[0].offsetHeight;
+        const secondHeight = folders[1].offsetHeight;
+
+        // Allow each folder to be read before the next overlaps it.
+        const progress = clamp((100 - sectionTop) / 1100);
+
+        const secondProgress = clamp((progress - 0.30) / 0.25);
+        const thirdProgress = clamp((progress - 0.30) / 0.25);
+
+        // Small initial gaps, calculated from actual folder heights.
+        const initialSecond = firstHeight + 16;
+        const initialThird = initialSecond + secondHeight + 16;
+
+        // Final stack leaves 45px of each previous folder visible.
+        const finalSecond = 45;
+        const finalThird = 90;
+
+        const positions = [
+            0,
+            initialSecond +
+                (finalSecond - initialSecond) * secondProgress,
+            initialThird +
+                (finalThird - initialThird) * thirdProgress
+        ];
+
+        folders.forEach((folder, index) => {
+            folder.style.setProperty(
+                "--folder-position",
+                `${positions[index]}px`
+            );
+        });
+    }
+
+    function requestWritingUpdate() {
+        if (frameRequested) return;
+
+        frameRequested = true;
+        requestAnimationFrame(updateWritingFolders);
+    }
+
+    window.addEventListener("scroll", requestWritingUpdate, {
+        passive: true
+    });
+
+    window.addEventListener("resize", requestWritingUpdate);
+
+    requestWritingUpdate();
+}

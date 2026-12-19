@@ -551,36 +551,39 @@ header:has(.nav-links.active) {
 
 .writing-grid {
     display: block;
-    position: relative;
-    padding-top: 40px;
-    padding-bottom: 0;
+    position: sticky;
+    top: 90px;
+    height: 490px;
+    min-height: 0;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.writing-collections {
+    min-height: 1200px;
 }
 
 .writing-grid article {
-    position: sticky;
+    transform: translateY(var(--folder-position, 0px));
+    will-change: transform;
+}
+
+.writing-grid article {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
     display: flex;
     align-items: flex-end;
-    min-height: 400px;
+    min-height: 340px;
     padding: 28px 24px;
-    margin-bottom: 20px;
+    margin-bottom: 0;
     border-radius: 22px;
     overflow: visible;
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 12px 30px rgba(36, 6, 10, 0.18);
     background-size: cover;
     background-position: center;
-}
-
-.writing-grid article:nth-child(1) {
-    top: 110px;
-}
-
-.writing-grid article:nth-child(2) {
-    top: 145px;
-}
-
-.writing-grid article:nth-child(3) {
-    top: 180px;
 }
 
 
