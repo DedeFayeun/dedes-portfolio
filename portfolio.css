@@ -323,78 +323,6 @@
     outline-offset: 5px;
 }
 
-
-
-/* CLOSING SECTION */
-
-.portfolio-closing {
-    padding: 110px 10%;
-    text-align: center;
-    background-color: #E9B7A8;
-}
-
-.portfolio-closing > span {
-    display: block;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #8B1726;
-    margin-bottom: 25px;
-}
-
-.portfolio-closing h2 {
-    max-width: 650px;
-    margin: 0 auto 20px;
-    font-size: clamp(36px, 5vw, 60px);
-    font-weight: normal;
-    line-height: 1.2;
-    color: #24060A;
-}
-
-.portfolio-closing p {
-    max-width: 520px;
-    margin: 0 auto;
-    font-size: 16px;
-    line-height: 1.9;
-    color: #67454A;
-}
-
-
-/* PORTFOLIO — CLOSING LINK */
-
-.portfolio-contact-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-
-    margin-top: 35px;
-    padding: 15px 15px;
-
-    border: 1px solid #24060A;
-    border-radius: 50px;
-
-    color: #24060A;
-    font-size: 14px;
-    text-decoration: none;
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        gap 0.3s ease;
-}
-
-.portfolio-contact-link:hover {
-    background-color: #24060A;
-    color: #FFF9F5;
-    gap: 30px;
-}
-
-.portfolio-contact-link:focus-visible {
-    outline: 2px solid #24060A;
-    outline-offset: 4px;
-}
-
-
 /* ==================================
    PORTFOLIO MOBILE RESPONSIVENESS
 ================================== */
@@ -427,8 +355,8 @@
     }
 
     .portfolio-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
+    grid-template-columns: 1fr;
+    gap: 65px;
     }
 
     /* .project-image {
@@ -485,21 +413,7 @@
     font-size: 12px;
     margin-top: 20px;
 }
-
-    .portfolio-closing {
-        padding: 85px 24px;
-    }
-
-    .portfolio-closing h2 {
-        font-size: 38px;
-    }
-
-    .portfolio-closing p {
-        font-size: 15px;
-    }
-
     
-
 }
 
 

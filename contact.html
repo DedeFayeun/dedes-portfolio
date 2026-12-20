@@ -9,7 +9,6 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="contact.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="script.js" defer></script>
 
 </head>
@@ -20,7 +19,7 @@
     <header>
         <nav class="navbar">
 
-            <a href="about.html" class="logo">Déde.</a>
+            <a href="index.html" class="logo">Déde.</a>
 
             <button class="menu-toggle"
                     id="menu-toggle"
@@ -34,7 +33,7 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="writing.html">Writing</a></li>
                 <li>
-    <a href="portfolio.html" class="nav-portfolio">Portfolio</a>
+    <a href="portfolio.html" class="nav-portfolio">Work</a>
 </li>
 
 <li>
@@ -70,10 +69,12 @@
                     I'd love to hear from you.
                 </p>
 
-                <a href="mailto:debbyfayeun@gmail.com"
-                   class="contact-button">
-                    Send me an email
-                </a>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=debbyfayeun%40gmail.com"
+   class="contact-button"
+   target="_blank"
+   rel="noopener noreferrer">
+    Send me an email
+</a>
 
             </div>
 
@@ -138,49 +139,89 @@
     </main>
 
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 Déde. Made with love.</p>
-    </footer>
+    
+<!-- FOOTER -->
+<footer id="contact" class="site-footer">
+    <div class="footer-inner">
+
+        <div class="footer-top">
+            <div class="footer-heading">
+                <h2>Have an idea?</h2>
+
+                <div class="footer-rotating-text" aria-label="Let's bring it to life. Let's make it remarkable.">
+                    <span aria-hidden="true">Let's bring it to life.</span>
+                    <span aria-hidden="true">Let's make it remarkable.</span>
+                </div>
+            </div>
+
+            <nav class="footer-navigation" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="writing.html">Writing</a>
+                <a href="portfolio.html">Work</a>
+            </nav>
+        </div>
+
+        
+<div class="footer-glass">
+
+    <div class="footer-socials" aria-label="Social and contact links">
+
+        <!-- EMAIL -->
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=debbyfayeun%40gmail.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Email Déde">
+            <img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/mail.svg"
+                 alt="" width="22" height="22">
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a href="https://www.instagram.com/dedeswurld/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/instagram.svg"
+                 alt="" width="22" height="22">
+        </a>
+
+        <!-- SUBSTACK -->
+        <a href="https://musingsbydede.substack.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Substack">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/substack.svg"
+                 alt="" width="22" height="22">
+        </a>
+
+        <!-- LINKEDIN -->
+        <a href="https://ng.linkedin.com/in/deborah-fayeun-019a70297"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn">
+            <span class="footer-linkedin">in</span>
+        </a>
+
+    </div>
+
+    <div class="footer-email-wrapper">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=debbyfayeun%40gmail.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-email">
+            Let's talk
+        </a>
+    </div>
+
+</div>
 
 
-<!-- CONTACT PAGE — LIQUID GLASS NAVIGATION -->
+        <div class="footer-bottom">
+            <p>© 2026 Déde. All rights reserved.</p>
+        </div>
 
-<nav class="contact-glass-dock"
-     aria-label="Explore Déde's World">
-
-    <a href="index.html" class="dock-link">
-        <i data-lucide="house" aria-hidden="true"></i>
-        <span>Home</span>
-    </a>
-
-    <a href="about.html" class="dock-link">
-        <i data-lucide="user-round" aria-hidden="true"></i>
-        <span>About</span>
-    </a>
-
-    <a href="writing.html" class="dock-link">
-        <i data-lucide="book-open" aria-hidden="true"></i>
-        <span>Writing</span>
-    </a>
-
-    <a href="portfolio.html" class="dock-link">
-        <i data-lucide="briefcase-business" aria-hidden="true"></i>
-        <span>Portfolio</span>
-    </a>
-
-    <a href="contact.html"
-       class="dock-link active"
-       aria-current="page">
-        <i data-lucide="mail" aria-hidden="true"></i>
-        <span>Contact</span>
-    </a>
-
-</nav>
-
-<script>
-    lucide.createIcons();
-</script>
+    </div>
+</footer>
 
 </body>
 </html>

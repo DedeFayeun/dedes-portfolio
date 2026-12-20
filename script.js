@@ -40,88 +40,127 @@ navItems.forEach(function(item) {
 
 
 const floatingNote = document.querySelector(".floating-note");
+const digitalExperiences = document.querySelector(".portfolio-development");
 
-if (floatingNote) {
+if (floatingNote && digitalExperiences) {
     function toggleFloatingNote() {
-        if (window.scrollY > 350) {
-            floatingNote.classList.add("show");
-        } else {
-            floatingNote.classList.remove("show");
-        }
+        const sectionEnd = digitalExperiences.getBoundingClientRect().bottom;
+
+        const shouldShow =
+            window.scrollY > 350 &&
+            sectionEnd > window.innerHeight;
+
+        floatingNote.classList.toggle("show", shouldShow);
     }
 
-    window.addEventListener("scroll", toggleFloatingNote);
+    window.addEventListener("scroll", toggleFloatingNote, { passive: true });
+    window.addEventListener("resize", toggleFloatingNote);
 
     toggleFloatingNote();
 }
 
 const magazineStack = document.getElementById("magazineStack");
-
 if (magazineStack) {
-    const magazines = magazineStack.querySelectorAll(".magazine");
+    const magazines = [...magazineStack.querySelectorAll(".magazine")];
 
     const descriptionTitle = document.getElementById("magazineDescriptionTitle");
     const descriptionText = document.getElementById("magazineDescriptionText");
+    const magazineLink = document.getElementById("magazineExploreLink");
 
     const magazineContent = {
-    writing: {
-        title: "Writing",
-        description: "A home for thoughts, experiences and my documentation of life's micro expressions.",
-        linkText: "Explore Writing",
-        link: "writing.html"
-    },
+        writing: {
+            title: "Writing",
+            description: "A home for thoughts, experiences and my documentation of life's micro expressions.",
+            linkText: "Explore Writing",
+            link: "writing.html"
+        },
+        technology: {
+            title: "Technology",
+            description: "Exploring web development and digital experiences.",
+            linkText: "Explore Technology",
+            link: "portfolio.html#digital-experiences"
+        },
+        culture: {
+            title: "Culture & Style",
+            description: "Finding inspiration in fashion, beauty, art and Africa's evolving culture.",
+            linkText: "Explore Culture & Style",
+            link: "https://www.instagram.com/dedeswurld/"
+        }
+    };
 
-    technology: {
-        title: "Technology",
-        description: "Exploring web development and digital experiences.",
-        linkText: "Explore Technology",
-        link: "portfolio.html#digital-experiences"
-    },
+    function activateMagazine(magazine) {
+        const selected = magazine.classList.contains("magazine-writing")
+            ? "writing"
+            : magazine.classList.contains("magazine-technology")
+            ? "technology"
+            : "culture";
 
-    culture: {
-        title: "Culture & Style",
-        description: "Finding inspiration in fashion, beauty, art and Africa's evolving culture.",
-        linkText: "Explore Culture & Style",
-        link: "https://www.instagram.com/dedeswurld/"
+        const content = magazineContent[selected];
+
+        descriptionTitle.textContent = content.title;
+        descriptionText.textContent = content.description;
+        magazineLink.textContent = content.linkText;
+        magazineLink.href = content.link;
+
+        magazines.forEach((item) => {
+            item.setAttribute("aria-pressed", String(item === magazine));
+        });
     }
-};
 
     magazines.forEach((magazine) => {
-        magazine.addEventListener("click", () => {
-
-            // First tap opens the stack on touch devices.
-            if (window.matchMedia("(max-width: 768px)").matches &&
-            !magazineStack.classList.contains("is-open")) {
-
-                magazineStack.classList.add("is-open");
-                return;
+        // Desktop: change description on hover.
+        magazine.addEventListener("mouseenter", () => {
+            if (window.matchMedia("(hover: hover) and (min-width: 769px)").matches) {
+                activateMagazine(magazine);
             }
-
-            // Select the magazine and update its description.
-            let selectedMagazine;
-
-            if (magazine.classList.contains("magazine-writing")) {
-                selectedMagazine = "writing";
-            } else if (magazine.classList.contains("magazine-technology")) {
-                selectedMagazine = "technology";
-            } else {
-                selectedMagazine = "culture";
-            }
-
-            const selectedContent = magazineContent[selectedMagazine];
-const magazineLink = document.getElementById("magazineExploreLink");
-
-descriptionTitle.textContent = selectedContent.title;
-descriptionText.textContent = selectedContent.description;
-
-magazineLink.textContent = selectedContent.linkText;
-magazineLink.href = selectedContent.link;
-
-            magazines.forEach((item) => {
-                item.setAttribute("aria-pressed", String(item === magazine));
-            });
         });
+
+        magazine.addEventListener("focus", () => {
+            activateMagazine(magazine);
+        });
+
+        // Automatically open the magazine stack on mobile.
+if ("IntersectionObserver" in window) {
+    const magazineObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (
+                entry.isIntersecting &&
+                window.innerWidth <= 768
+            ) {
+                magazineStack.classList.add("is-open");
+            }
+        });
+    }, { threshold: 0.4 });
+
+    magazineObserver.observe(magazineStack);
+} else if (window.innerWidth <= 768) {
+    magazineStack.classList.add("is-open");
+}
+
+        // Tapping remains available, but is no longer required.
+magazine.addEventListener("click", () => {
+    activateMagazine(magazine);
+});
     });
+
+    // Mobile: change description as magazines slide past the centre.
+    magazineStack.addEventListener("scroll", () => {
+        if (window.innerWidth > 768 ||
+            !magazineStack.classList.contains("is-open")) return;
+
+        const centre = magazineStack.getBoundingClientRect().left +
+            magazineStack.clientWidth / 2;
+
+        const nearest = magazines.reduce((closest, magazine) => {
+            const rect = magazine.getBoundingClientRect();
+            const distance = Math.abs(rect.left + rect.width / 2 - centre);
+            return distance < closest.distance
+                ? { magazine, distance }
+                : closest;
+        }, { magazine: magazines[0], distance: Infinity });
+
+        activateMagazine(nearest.magazine);
+    }, { passive: true });
 }
 
 // RESTACK MAGAZINES WHEN LEAVING THE SECTION UPWARD
@@ -251,30 +290,6 @@ if (exploreButton) {
     exploreButton.addEventListener("click", function () {
     this.href = "#explore-mobile";
     });
-}
-
-
-/* CONTACT PAGE — LIQUID GLASS DOCK REVEAL */
-
-const contactDock = document.querySelector(".contact-glass-dock");
-const contactFooter = document.querySelector("body:has(.contact-glass-dock) footer");
-
-if (contactDock && contactFooter) {
-    const dockObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                contactDock.classList.toggle(
-                    "is-visible",
-                    entry.isIntersecting
-                );
-            });
-        },
-        {
-            threshold: 0.1
-        }
-    );
-
-    dockObserver.observe(contactFooter);
 }
 
 
@@ -422,24 +437,105 @@ if (bookIntro) {
 
 // HOME PAGE — DESKTOP FOLDER SWITCHING
 
-const desktopFolders = document.querySelectorAll(
-    ".mobile-explore .folder"
-);
+const desktopFolders = [
+    ...document.querySelectorAll(".mobile-explore .folder")
+];
 
 if (desktopFolders.length > 0) {
+    let activeFolder = 0;
+    let folderTimer;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let folderAnimationTimer;
+
+function showDesktopFolder(index) {
+    if (window.innerWidth <= 768) return;
+
+    clearTimeout(folderAnimationTimer);
+
     desktopFolders.forEach((folder) => {
+        folder.classList.remove("is-switching");
+    });
+
+    activeFolder = index;
+
+    const selectedFolder = desktopFolders[activeFolder];
+
+    if (!reducedMotion.matches) {
+        selectedFolder.classList.add("is-switching");
+    }
+
+    desktopFolders.forEach((folder, i) => {
+        folder.style.zIndex = i === activeFolder ? "3" : "1";
+    });
+
+    folderAnimationTimer = setTimeout(() => {
+        selectedFolder.classList.remove("is-switching");
+    }, 650);
+}
+
+    function startFolderRotation() {
+        clearInterval(folderTimer);
+
+        if (window.innerWidth <= 768 || reducedMotion.matches) return;
+
+        folderTimer = setInterval(() => {
+            showDesktopFolder(
+                (activeFolder + 1) % desktopFolders.length
+            );
+        }, 5000);
+    }
+
+    desktopFolders.forEach((folder, index) => {
         const tab = folder.querySelector(".folder-tab");
 
-        if (!tab) return;
-
-        tab.addEventListener("click", () => {
+        tab?.addEventListener("click", (event) => {
             if (window.innerWidth <= 768) return;
 
-            desktopFolders.forEach((item) => {
-                item.style.zIndex = item === folder ? "3" : "1";
-            });
+            event.stopPropagation();
+            showDesktopFolder(index);
+            startFolderRotation();
+        });
+
+        folder.addEventListener("click", (event) => {
+            if (window.innerWidth <= 768) return;
+
+            if (event.target.closest("a, button, .folder-tab")) {
+                return;
+            }
+
+            if (index !== activeFolder) {
+                showDesktopFolder(index);
+            } else {
+                showDesktopFolder(
+                    (activeFolder + 1) % desktopFolders.length
+                );
+            }
+
+            startFolderRotation();
         });
     });
+
+    showDesktopFolder(0);
+    startFolderRotation();
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth <= 768) {
+            clearInterval(folderTimer);
+
+            desktopFolders.forEach((folder) => {
+                folder.style.removeProperty("z-index");
+            });
+        } else {
+            showDesktopFolder(activeFolder);
+            startFolderRotation();
+        }
+    });
+
+    reducedMotion.addEventListener("change", startFolderRotation);
 }
 
 // Desktop navigation scroll dance
@@ -557,3 +653,44 @@ if (writingMobileSection && writingMobileGrid) {
 
     requestWritingUpdate();
 }
+
+// FOOTER — SLIDING LIQUID GLASS HIGHLIGHT
+
+document.querySelectorAll(".footer-socials").forEach((socials) => {
+    const links = [...socials.querySelectorAll("a")];
+
+    if (!links.length) return;
+
+    function moveGlass(link) {
+        const position = link.offsetLeft - socials.clientLeft;
+        socials.style.setProperty("--glass-position", `${position}px`);
+    }
+
+    function resetGlass() {
+    socials.style.setProperty("--glass-position", "0px");
+    socials.classList.add("glass-resetting");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            socials.classList.remove("glass-resetting");
+        });
+    });
+    }
+
+    links.forEach((link) => {
+        link.addEventListener("mouseenter", () => moveGlass(link));
+        link.addEventListener("focus", () => moveGlass(link));
+    });
+
+    socials.addEventListener("mouseleave", resetGlass);
+
+    socials.addEventListener("focusout", (event) => {
+        if (!socials.contains(event.relatedTarget)) {
+            resetGlass();
+        }
+    });
+
+    window.addEventListener("resize", resetGlass);
+
+    resetGlass();
+});

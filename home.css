@@ -205,21 +205,43 @@
 
 @media (min-width: 769px) {
     .folder {
-        position: absolute;
-        top: 40px;
-        left: 0;
-        width: 100%;
-        min-height: 460px;
-        padding: 55px 60px;
-        border-radius: 0 22px 22px 22px;
-        box-shadow: 0 12px 30px rgba(36, 6, 10, 0.12);
-        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 100%;
+    min-height: 460px;
+    padding: 55px 60px;
+    border-radius: 0 22px 22px 22px;
+    box-shadow: 0 12px 30px rgba(36, 6, 10, 0.12);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease;
     }
 
     .folder:hover {
-    transform: translateY(-3px);
     box-shadow: 0 18px 38px rgba(36, 6, 10, 0.15);
     }
+
+    .folder.is-switching {
+    animation: folder-slide-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+@keyframes folder-slide-in {
+    from {
+        transform: translateX(65px);
+        opacity: 0.85;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folder.is-switching {
+        transform: none;
+    }
+}
 
     .folder-one {
         background-color: #F5B49E;
@@ -616,9 +638,10 @@
     display: block;
     width: fit-content;
     margin: 45px auto 0;
-    padding-bottom: 6px;
+    padding-bottom: 8px;
     color: #8B1726;
-    font-size: 14px;
+    font-size: 18px;
+    font-weight: 500;
     text-decoration: none;
     border-bottom: 1px solid #8B1726;
     transition: opacity 0.3s ease;
