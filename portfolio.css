@@ -142,6 +142,100 @@
     padding-bottom: 4px;
 }
 
+/* PORTFOLIO — EXPANDABLE CASE STUDIES */
+
+.project-case-study {
+    margin-top: 28px;
+    margin-bottom: 28px;
+    border-top: 1px solid #E8D2CA;
+    border-bottom: 1px solid #E8D2CA;
+}
+
+.project-case-study summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    cursor: pointer;
+    list-style: none;
+    color: #8B1726;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.project-case-study summary::-webkit-details-marker {
+    display: none;
+}
+
+.project-case-study summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.project-case-study[open] summary::after {
+    content: "−";
+}
+
+.project-case-study summary:focus-visible {
+    outline: 2px solid #8B1726;
+    outline-offset: 4px;
+}
+
+.case-study-content {
+    counter-reset: case-study;
+    padding: 8px 0 25px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-case-study[open] .case-study-content {
+        animation: case-study-reveal 0.35s ease-out both;
+    }
+
+    @keyframes case-study-reveal {
+        from {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+.case-study-content h4 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 24px 0 10px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: normal;
+    letter-spacing: -0.4px;
+    color: #24060A;
+}
+
+.case-study-content h4::before {
+    counter-increment: case-study;
+    content: "0" counter(case-study);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #8B1726;
+}
+
+.case-study-content p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #67454A;
+    margin-bottom: 26px;
+}
+
 
 /* ==================================
    PORTFOLIO — BROWSER PREVIEWS
