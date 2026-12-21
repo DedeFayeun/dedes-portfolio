@@ -8,6 +8,10 @@ html {
     scroll-behavior: smooth;
 }
 
+:root {
+    color-scheme: only light;
+}
+
 body {
     background-color: #FFF9F5;
     color: #24060A;
@@ -94,7 +98,7 @@ header {
 /* FOOTER */
 
 .site-footer {
-    background: #F5E2DA;
+    background: #E4D0DF;
     color: #24060A;
     padding: 48px 0% 28px;
     text-align: left;

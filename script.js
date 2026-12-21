@@ -292,31 +292,136 @@ if (exploreButton) {
     });
 }
 
+/* WRITING PAGE — SWIPEABLE ARCHIVE LOOP */
 
-/* WRITING PAGE — MOBILE CAROUSEL PAUSE */
+{
+    const slider = document.querySelector(".publication-slider");
+    const track = slider?.querySelector(".publication-track");
+    const firstCard = track?.querySelector(".publication-card");
+    const firstCopy = track?.querySelector(
+        '.publication-card[aria-hidden="true"]'
+    );
 
-const publicationSlider = document.querySelector(".publication-slider");
-const publicationTrack = document.querySelector(".publication-track");
+    if (slider && firstCard && firstCopy) {
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
 
-if (publicationSlider && publicationTrack) {
-    let resumeTimer;
+        let isDragging = false;
+        let startX = 0;
+        let startScroll = 0;
+        let hasDragged = false;
+        let pauseUntil = 0;
+        let lastTime = 0;
+        let fraction = 0;
+        let automaticScroll = false;
 
-    publicationSlider.addEventListener("touchstart", () => {
-        if (window.innerWidth > 768) return;
+        function loopWidth() {
+            return firstCopy.offsetLeft - firstCard.offsetLeft;
+        }
 
-        clearTimeout(resumeTimer);
-        publicationTrack.style.animationPlayState = "paused";
-    }, { passive: true });
+        function wrapScroll() {
+            const width = loopWidth();
+            if (width <= 0) return;
 
-    publicationSlider.addEventListener("touchend", () => {
-        if (window.innerWidth > 768) return;
+            if (slider.scrollLeft >= width) {
+                slider.scrollLeft -= width;
+            } else if (slider.scrollLeft < 0) {
+                slider.scrollLeft += width;
+            }
+        }
 
-        clearTimeout(resumeTimer);
+        function pause() {
+            pauseUntil = performance.now() + 2000;
+        }
 
-        resumeTimer = setTimeout(() => {
-            publicationTrack.style.animationPlayState = "running";
-        }, 3000);
-    }, { passive: true });
+        slider.addEventListener("pointerdown", (event) => {
+            if (event.pointerType === "touch") {
+                isDragging = true;
+                pause();
+                return;
+            }
+
+            isDragging = true;
+            hasDragged = false;
+            startX = event.clientX;
+            startScroll = slider.scrollLeft;
+            slider.classList.add("is-dragging");
+            pause();
+        });
+
+        window.addEventListener("pointermove", (event) => {
+            if (!isDragging || event.pointerType === "touch") return;
+
+            const distance = event.clientX - startX;
+
+            if (Math.abs(distance) > 5) {
+                hasDragged = true;
+            }
+
+            slider.scrollLeft = startScroll - distance;
+            wrapScroll();
+            pause();
+        });
+
+        function stopDragging() {
+            if (!isDragging) return;
+
+            isDragging = false;
+            slider.classList.remove("is-dragging");
+            pause();
+        }
+
+        window.addEventListener("pointerup", stopDragging);
+        window.addEventListener("pointercancel", stopDragging);
+
+        slider.addEventListener("click", (event) => {
+            if (hasDragged) {
+                event.preventDefault();
+                hasDragged = false;
+            }
+        }, true);
+
+        slider.addEventListener("scroll", () => {
+    wrapScroll();
+}, { passive: true });
+
+        function animate(now) {
+            const elapsed = lastTime
+                ? Math.min(now - lastTime, 40)
+                : 0;
+
+            lastTime = now;
+
+            if (
+                !reducedMotion.matches &&
+                !document.hidden &&
+                !isDragging &&
+                now >= pauseUntil &&
+                !slider.matches(":focus-within")
+            ) {
+                const width = loopWidth();
+
+                if (width > 0) {
+                    fraction += elapsed * width / 65000;
+
+                    const pixels = Math.floor(fraction);
+
+                    if (pixels > 0) {
+                        fraction -= pixels;
+                        automaticScroll = true;
+                        slider.scrollLeft += pixels;
+                        wrapScroll();
+                        automaticScroll = false;
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+    }
 }
 
 

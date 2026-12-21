@@ -332,14 +332,32 @@
 
 .publication-slider {
     width: 100%;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    touch-action: pan-x pan-y;
+    cursor: grab;
+    user-select: none;
+}
+
+.publication-slider.is-dragging {
+    cursor: grabbing;
+}
+
+.publication-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.publication-slider img {
+    -webkit-user-drag: none;
+    user-drag: none;
 }
 
 .publication-track {
     display: flex;
     width: max-content;
     gap: 20px;
-    animation: publication-scroll 55s linear infinite;
 }
 
 
@@ -453,11 +471,6 @@
     height: auto;
     padding: 0;
     box-sizing: border-box;
-}
-
-
-.publication-track {
-        animation-duration: 65s;
 }
 
 .publication-card h3 {
