@@ -502,16 +502,23 @@ header:has(.nav-links.active) {
 
 /* SUBSTACK INVITATION */
 
+
 .writing-cta {
+    width: 88%;
+    max-width: 1050px;
+    margin: 20px auto 55px;
+    padding: 65px 8%;
     text-align: center;
-    padding: 75px 6%;
-    background-color: #F5E2DA;
+    background-color: #EBD0C8;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(36, 6, 10, 0.08);
 }
 
 .writing-cta h2 {
-    font-size: 36px;
+    font-size: clamp(28px, 4vw, 36px);
     margin-bottom: 20px;
 }
+
 
 .writing-cta p {
     font-size: 18px;

@@ -398,8 +398,6 @@ if (scrollRevealHeadings.length > 0) {
 
 // MOBILE BOOK CHAPTER OPENING
 
-// MOBILE BOOK CHAPTER OPENING — FIRST VISIT ONLY
-
 const bookIntro = document.querySelector(".book-intro");
 
 if (bookIntro) {
@@ -408,15 +406,21 @@ if (bookIntro) {
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let hasVisited = false;
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+    const isRefresh = navigationEntry?.type === "reload";
+
+    let returningFromAnotherPage = false;
 
     try {
-        hasVisited = localStorage.getItem("dede-intro-seen") === "true";
+        returningFromAnotherPage =
+            sessionStorage.getItem("dede-internal-navigation") === "true";
+
+        sessionStorage.removeItem("dede-internal-navigation");
     } catch (error) {
-        hasVisited = false;
+        returningFromAnotherPage = false;
     }
 
-    if (!isMobile || reducedMotion || hasVisited) {
+    if (!isMobile || reducedMotion || (returningFromAnotherPage && !isRefresh)) {
         bookIntro.classList.add("is-finished");
     } else {
         setTimeout(() => {
@@ -425,15 +429,29 @@ if (bookIntro) {
 
         setTimeout(() => {
             bookIntro.classList.add("is-finished");
-
-            try {
-                localStorage.setItem("dede-intro-seen", "true");
-            } catch (error) {
-                // Continue normally if browser storage is unavailable.
-            }
         }, 2450);
     }
 }
+
+// Remember when someone navigates to another page on the website.
+document.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener("click", () => {
+        const destination = new URL(link.href, window.location.href);
+
+        if (
+            destination.origin === window.location.origin &&
+            destination.pathname !== window.location.pathname
+        ) {
+            try {
+                sessionStorage.setItem("dede-internal-navigation", "true");
+            } catch (error) {
+                // Navigation continues normally.
+            }
+        }
+    });
+});
+
+
 
 // HOME PAGE — DESKTOP FOLDER SWITCHING
 

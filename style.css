@@ -94,8 +94,8 @@ header {
 /* FOOTER */
 
 .site-footer {
-    background: #24060A;
-    color: #FFF9F5;
+    background: #F5E2DA;
+    color: #24060A;
     padding: 48px 0% 28px;
     text-align: left;
     line-height: 1.5;
@@ -134,7 +134,7 @@ header {
     line-height: 1.3;
     font-style: normal;
     font-family: Georgia, serif;
-    color: #F5B49E;
+    color: #8B1726;
 }
 
 .footer-rotating-text span {
@@ -192,7 +192,7 @@ header {
 
 .footer-navigation a {
     font-size: 17px;
-    color: #FFF9F5;
+    color: #24060A;
 }
 
 /* LIQUID GLASS — MATCHES HEADER */
@@ -298,7 +298,7 @@ header {
     margin-top: 28px;
     text-align: center;
     font-size: 13px;
-    color: #D9AFA5;
+    color: #783D48;
 }
 
 
@@ -481,7 +481,7 @@ header {
 
     .footer-navigation a {
         font-size: 16px;
-        color: #FFF9F5;
+        color: #24060A;
    }
 
 
@@ -548,7 +548,7 @@ footer a:hover {
 }
 
 .footer-navigation a:hover {
-    color: #F5B49E;
+    color: #8B1726;
 }
 
 .footer-socials a:hover {
