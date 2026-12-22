@@ -817,3 +817,84 @@ document.querySelectorAll(".footer-socials").forEach((socials) => {
 
     resetGlass();
 });
+
+/* CONTACT — MOBILE SERVICES ACCORDION */
+
+const serviceToggles = document.querySelectorAll(".service-toggle");
+const serviceMobile = window.matchMedia("(max-width: 768px)");
+
+function resetServices() {
+    serviceToggles.forEach(toggle => {
+        toggle.closest(".contact-link").classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", String(!serviceMobile.matches));
+        toggle.disabled = !serviceMobile.matches;
+    });
+}
+
+serviceToggles.forEach(toggle => {
+    toggle.addEventListener("click", () => {
+        if (!serviceMobile.matches) return;
+
+        const row = toggle.closest(".contact-link");
+        const wasOpen = row.classList.contains("is-open");
+
+        resetServices();
+
+        if (!wasOpen) {
+            row.classList.add("is-open");
+            toggle.setAttribute("aria-expanded", "true");
+        }
+    });
+});
+
+serviceMobile.addEventListener("change", resetServices);
+resetServices();
+
+/* CONTACT FORM — SUBMISSION */
+
+const contactForm = document.querySelector(".contact-form");
+
+if (contactForm) {
+    const formResponse = contactForm.querySelector(".form-response");
+    const submitButton = contactForm.querySelector(".form-submit");
+
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        formResponse.textContent = "";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                formResponse.innerHTML = `
+                    <h3>Your message found me.</h3>
+                    <p>Thank you for reaching out.
+                    I'll be in touch soon.</p>
+                `;
+
+                contactForm.reset();
+                setTimeout(() => {
+    formResponse.innerHTML = "";
+}, 12000);
+            } else {
+                formResponse.textContent =
+                    "Something went wrong. Please try again.";
+            }
+        } catch (error) {
+            formResponse.textContent =
+                "Unable to send your message. Please try again.";
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Let's get started";
+        }
+    });
+}

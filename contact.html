@@ -81,7 +81,7 @@
                     I'd love to hear from you.
                 </p>
 
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=debbyfayeun%40gmail.com"
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40dedeswurld.com"
    class="contact-button"
    target="_blank"
    rel="noopener noreferrer">
@@ -103,52 +103,158 @@
         <section class="contact-connect">
 
             <div class="contact-connect-heading scroll-reveal">
-
-                <span>FIND ME ELSEWHERE</span>
-
-                <h2>Other corners of my world.</h2>
-
+              <span>THE CREATIVE EXCHANGE</span>
+              <h2 class="scroll-reveal">Your vision, my craft.</h2>
             </div>
 
             <div class="contact-links">
 
-                <a href="https://www.instagram.com/dedeswurld/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="contact-link">
+    <div class="contact-link">
+    <div>
+        <span>01 / THE WRITTEN WORD</span>
 
-                    <div>
-                        <span>01 / VISUAL DIARY</span>
-                        <h3>Instagram</h3>
-                        <p>@dedeswurld</p>
-                    </div>
+        <button class="service-toggle" type="button"
+                aria-expanded="false" aria-controls="service-01">
+            Writing & Editorial
+            <span class="service-icon" aria-hidden="true">+</span>
+        </button>
 
-                    <!-- <span class="contact-arrow">↗</span> -->
+        <p id="service-01" class="service-description">
+            Articles, essays, copywriting and storytelling.
+        </p>
+    </div>
+</div>
 
-                </a>
+    <div class="contact-link">
+    <div>
+        <span>02 / RESEARCH & DOCUMENTATION</span>
 
+        <button class="service-toggle" type="button"
+                aria-expanded="false" aria-controls="service-02">
+            Report & Research Writing
+            <span class="service-icon" aria-hidden="true">+</span>
+        </button>
 
-                <a href="https://musingsbydede.substack.com/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="contact-link">
+        <p id="service-02" class="service-description">
+            Reports, research summaries and professional documentation.
+        </p>
+    </div>
+</div>
 
-                    <div>
-                        <span>02 / WRITING</span>
-                        <h3>Substack</h3>
-                        <p>Musings by Déde</p>
-                    </div>
+<div class="contact-link">
+    <div>
+        <span>03 / TECHNOLOGY</span>
 
-                    <!-- <span class="contact-arrow">↗</span> -->
+        <button class="service-toggle" type="button"
+                aria-expanded="false" aria-controls="service-03">
+            Web Design & Development
+            <span class="service-icon" aria-hidden="true">+</span>
+        </button>
 
-                </a>
+        <p id="service-03" class="service-description">
+            Personal websites, portfolios and digital experiences.
+        </p>
+    </div>
+</div>
 
+<div class="contact-link">
+    <div>
+        <span>04 / THROUGH MY LENS</span>
 
-            </div>
+        <button class="service-toggle" type="button"
+                aria-expanded="false" aria-controls="service-04">
+            Photography & Visual Storytelling
+            <span class="service-icon" aria-hidden="true">+</span>
+        </button>
 
+        <p id="service-04" class="service-description">
+            Documenting people, places and moments.
+        </p>
+    </div>
+</div>
+
+<div class="contact-link">
+    <div>
+        <span>05 / DIGITAL CULTURE</span>
+
+        <button class="service-toggle" type="button"
+                aria-expanded="false" aria-controls="service-05">
+            Content Creation & Social Media
+            <span class="service-icon" aria-hidden="true">+</span>
+        </button>
+
+        <p id="service-05" class="service-description">
+            Video content, creative direction and social media management.
+        </p>
+    </div>
+</div>
+
+</div>
         </section>
 
     </main>
+
+<section class="contact-form-section">
+
+    <div class="contact-form-heading">
+        <span>THE FIRST DRAFT</span>
+
+        <h2 class="scroll-reveal">
+            Every good thing begins somewhere.
+        </h2>
+
+        <p>Tell me a little about what you have in mind.</p>
+    </div>
+
+    <form class="contact-form" action="https://formspree.io/f/myejbypk" method="POST">
+
+        <div class="form-field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Name" autocomplete="name" required>
+        </div>
+
+        <div class="form-field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Email address" autocomplete="email" required>
+        </div>
+
+        <div class="form-field">
+            <label for="service">What brings you here?</label>
+
+            <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option>Writing & Editorial</option>
+                <option>Report & Research Writing</option>
+                <option>Web Design & Development</option>
+                <option>Photography & Visual Storytelling</option>
+                <option>Content Creation & Social Media</option>
+                <option>Something else</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="budget">Estimated budget (optional)</label>
+            <input type="text" id="budget" name="budget"
+                   placeholder="Your proposed budget">
+        </div>
+
+        <div class="form-field">
+            <label for="message">Tell me about your idea</label>
+            <textarea id="message" name="message" rows="5"
+                      placeholder="I'm all ears..." required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">
+    Let's get started
+</button>
+
+<div class="form-response" role="status" aria-live="polite"></div>
+
+</form>
+
+</section>
 
 
     
@@ -171,6 +277,7 @@
                 <a href="about.html">About</a>
                 <a href="writing.html">Writing</a>
                 <a href="portfolio.html">Work</a>
+                <a href="contact.html">Contact</a>
             </nav>
         </div>
 
@@ -180,7 +287,7 @@
     <div class="footer-socials" aria-label="Social and contact links">
 
         <!-- EMAIL -->
-        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=debbyfayeun%40gmail.com"
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40dedeswurld.com"
            target="_blank"
            rel="noopener noreferrer"
            aria-label="Email Déde">
@@ -217,7 +324,7 @@
     </div>
 
     <div class="footer-email-wrapper">
-        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=debbyfayeun%40gmail.com"
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40dedeswurld.com"
            target="_blank"
            rel="noopener noreferrer"
            class="footer-email">

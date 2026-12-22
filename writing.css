@@ -110,11 +110,6 @@
     transform: translate(4px, -4px);
 }
 
-.writing-cta a {
-    color: #8B1726;
-    text-decoration: none;
-    font-weight: bold;
-}
 
 /* WRITING COLLECTIONS */
 
@@ -459,9 +454,9 @@
 
 @media (max-width: 768px) {
 
-    .publication-carousel {
-        padding: 25px 0 70px;
-    }
+.publication-carousel {
+    padding: 25px 0 70px;
+}
 
     
 .publication-card {
@@ -494,6 +489,11 @@
     text-decoration-thickness: 1px;
 }
 
+.publication-slider {
+    overscroll-behavior-x: none;
+    scroll-behavior: auto;
+}
+
 header:has(.nav-links.active) {
     border-radius: 22px;
     overflow: hidden;
@@ -512,32 +512,6 @@ header:has(.nav-links.active) {
     }
 }
 
-
-/* SUBSTACK INVITATION */
-
-
-.writing-cta {
-    width: 88%;
-    max-width: 1050px;
-    margin: 20px auto 55px;
-    padding: 65px 8%;
-    text-align: center;
-    background-color: #EBD0C8;
-    border-radius: 22px;
-    box-shadow: 0 12px 30px rgba(36, 6, 10, 0.08);
-}
-
-.writing-cta h2 {
-    font-size: clamp(28px, 4vw, 36px);
-    margin-bottom: 20px;
-}
-
-
-.writing-cta p {
-    font-size: 18px;
-    margin-bottom: 25px;
-    line-height: 1.7;
-}
 
 /* MOBILE */
 
