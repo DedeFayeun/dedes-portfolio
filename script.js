@@ -346,12 +346,6 @@ if (exploreButton) {
         }
 
         slider.addEventListener("pointerdown", (event) => {
-            if (event.pointerType === "touch") {
-                isDragging = true;
-                pause();
-                return;
-            }
-
             isDragging = true;
             hasDragged = false;
             startX = event.clientX;
@@ -361,18 +355,23 @@ if (exploreButton) {
         });
 
         window.addEventListener("pointermove", (event) => {
-            if (!isDragging || event.pointerType === "touch") return;
+    if (!isDragging) return;
 
-            const distance = event.clientX - startX;
+    const distance = event.clientX - startX;
 
-            if (Math.abs(distance) > 5) {
-                hasDragged = true;
-            }
+    if (Math.abs(distance) > 5) {
+        hasDragged = true;
+    }
 
-            slider.scrollLeft = startScroll - distance;
-            wrapScroll();
-            pause();
-        });
+    const width = loopWidth();
+    if (width <= 0) return;
+
+    const position = startScroll - distance;
+
+    slider.scrollLeft = ((position % width) + width) % width;
+
+    pause();
+});
 
         function stopDragging() {
             if (!isDragging) return;
@@ -413,7 +412,7 @@ if (exploreButton) {
                 const width = loopWidth();
 
                 if (width > 0) {
-                    fraction += elapsed * width / 65000;
+                    fraction += elapsed * width / 90000;
 
                     const pixels = Math.floor(fraction);
 
@@ -698,21 +697,38 @@ window.addEventListener("scroll", () => {
 
 
 // Writing page — desktop folder switching
-const writingFolders = document.querySelectorAll(
-    ".writing-grid article"
-);
 
-writingFolders.forEach((folder) => {
+const writingFolders = [
+    ...document.querySelectorAll(".writing-grid article")
+];
+
+let activeWritingFolder = 0;
+
+function showWritingFolder(index) {
+    if (window.innerWidth <= 768) return;
+
+    activeWritingFolder = index;
+
+    writingFolders.forEach((folder, i) => {
+        folder.style.zIndex = i === index ? "3" : "1";
+    });
+}
+
+writingFolders.forEach((folder, index) => {
     const tab = folder.querySelector(".writing-folder-tab");
 
-    if (!tab) return;
+    tab?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        showWritingFolder(index);
+    });
 
-    tab.addEventListener("click", () => {
+    folder.addEventListener("click", (event) => {
         if (window.innerWidth <= 768) return;
+        if (event.target.closest("a, button")) return;
 
-        writingFolders.forEach((item) => {
-            item.style.zIndex = item === folder ? "3" : "1";
-        });
+        showWritingFolder(
+            (activeWritingFolder + 1) % writingFolders.length
+        );
     });
 });
 

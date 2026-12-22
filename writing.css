@@ -492,6 +492,7 @@
 .publication-slider {
     overscroll-behavior-x: none;
     scroll-behavior: auto;
+    touch-action: pan-y;
 }
 
 header:has(.nav-links.active) {
