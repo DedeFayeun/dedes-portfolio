@@ -297,103 +297,120 @@ if (exploreButton) {
 {
     const slider = document.querySelector(".publication-slider");
     const track = slider?.querySelector(".publication-track");
-    const firstCard = track?.querySelector(".publication-card");
-    const firstCopy = track?.querySelector(
-        '.publication-card[aria-hidden="true"]'
-    );
+    const first = track?.querySelector(".publication-card");
+    const copy = track?.querySelector('.publication-card[aria-hidden="true"]');
 
-    if (slider && firstCard && firstCopy) {
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
+    if (slider && first && copy) {
+        const mobile = window.matchMedia("(max-width: 768px)");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const cards = [...track.querySelectorAll(".publication-card")];
 
-        let isDragging = false;
-        let startX = 0;
-        let startScroll = 0;
-        let hasDragged = false;
-        let pauseUntil = 0;
-        let lastTime = 0;
-        let fraction = 0;
-        let automaticScroll = false;
+        let extra = [];
+        let touching = false, dragging = false, moved = false;
+        let startX = 0, startScroll = 0;
+        let pauseUntil = 0, lastTime = 0, fraction = 0;
+        let written = 0;
 
-        function loopWidth() {
-            return firstCopy.offsetLeft - firstCard.offsetLeft;
+        const width = () => (copy.offsetLeft - first.offsetLeft)
+            * (mobile.matches ? 2 : 1);
+
+        const mod = (x, w) => ((x % w) + w) % w;
+
+        function write(x) {
+            slider.scrollLeft = x;
+            written = slider.scrollLeft;
         }
 
-        function wrapScroll() {
-    const width = loopWidth();
-    if (width <= 0) return;
+        function setup() {
+            extra.forEach(card => card.remove());
+            extra = [];
 
-    if (window.innerWidth <= 768) {
-        if (slider.scrollLeft >= width) {
-            slider.scrollTo({
-                left: slider.scrollLeft - width,
-                behavior: "instant"
-            });
+            if (mobile.matches) {
+                for (let i = 0; i < 2; i++) {
+                    cards.forEach(card => {
+                        const clone = card.cloneNode(true);
+                        clone.setAttribute("aria-hidden", "true");
+                        clone.tabIndex = -1;
+                        track.appendChild(clone);
+                        extra.push(clone);
+                    });
+                }
+            }
+
+            track.style.transform = "";
+            write(mobile.matches ? width() : 0);
+            fraction = 0;
         }
-        return;
-    }
-
-    if (slider.scrollLeft >= width) {
-        slider.scrollLeft -= width;
-    } else if (slider.scrollLeft < 0) {
-        slider.scrollLeft += width;
-    }
-}
 
         function pause() {
             pauseUntil = performance.now() + 2000;
+            fraction = 0;
         }
 
-        slider.addEventListener("pointerdown", (event) => {
-            isDragging = true;
-            hasDragged = false;
+        slider.addEventListener("touchstart", () => {
+            touching = true;
+            moved = false;
+            pause();
+        }, { passive: true });
+
+        slider.addEventListener("touchend", event => {
+            touching = event.touches.length > 0;
+            pause();
+        }, { passive: true });
+
+        slider.addEventListener("touchcancel", () => {
+            touching = false;
+            pause();
+        }, { passive: true });
+
+        slider.addEventListener("scroll", () => {
+            if (Math.abs(slider.scrollLeft - written) > 1) pause();
+        }, { passive: true });
+
+        slider.addEventListener("pointerdown", event => {
+            if (event.pointerType === "touch") return;
+
+            dragging = true;
+            moved = false;
             startX = event.clientX;
             startScroll = slider.scrollLeft;
-            slider.classList.add("is-dragging");
             pause();
         });
 
-        window.addEventListener("pointermove", (event) => {
-    if (!isDragging) return;
+        slider.addEventListener("dragstart", event => {
+            event.preventDefault();
+        });
 
-    const distance = event.clientX - startX;
+        window.addEventListener("pointermove", event => {
+            if (!dragging || event.pointerType === "touch") return;
 
-    if (Math.abs(distance) > 5) {
-        hasDragged = true;
-    }
+            const dx = event.clientX - startX;
+            if (Math.abs(dx) <= 5) return;
 
-    const width = loopWidth();
-    if (width <= 0) return;
+            moved = true;
+            const w = width();
 
-    const position = startScroll - distance;
-
-    slider.scrollLeft = ((position % width) + width) % width;
-
-    pause();
-});
-
-        function stopDragging() {
-            if (!isDragging) return;
-
-            isDragging = false;
-            slider.classList.remove("is-dragging");
-            pause();
-        }
-
-        window.addEventListener("pointerup", stopDragging);
-        window.addEventListener("pointercancel", stopDragging);
-
-        slider.addEventListener("click", (event) => {
-            if (hasDragged) {
-                event.preventDefault();
-                hasDragged = false;
+            if (w > 0) {
+                write((mobile.matches ? w : 0) + mod(startScroll - dx, w));
             }
-        }, true);
+        });
 
-        slider.addEventListener("scroll", () => {
-    wrapScroll();
-}, { passive: true });
+        window.addEventListener("pointerup", event => {
+            if (event.pointerType === "touch" || !dragging) return;
+            dragging = false;
+            pause();
+        });
+
+        window.addEventListener("pointercancel", event => {
+            if (event.pointerType === "touch") return;
+            dragging = false;
+            pause();
+        });
+
+        slider.addEventListener("click", event => {
+            if (moved) event.preventDefault();
+            moved = false;
+        }, true);
 
         function animate(now) {
             const elapsed = lastTime
@@ -401,27 +418,31 @@ if (exploreButton) {
                 : 0;
 
             lastTime = now;
+            const w = width();
 
             if (
-                !reducedMotion.matches &&
+                w > 0 &&
+                !touching &&
+                !dragging &&
                 !document.hidden &&
-                !isDragging &&
                 now >= pauseUntil &&
-                !slider.matches(":focus-within")
+                !slider.querySelector(":focus-visible")
             ) {
-                const width = loopWidth();
+                const base = mobile.matches ? w : 0;
+                const x = slider.scrollLeft;
+                const wrapped = base + mod(x, w);
 
-                if (width > 0) {
-                    fraction += elapsed * width / 90000;
+                if (Math.abs(wrapped - x) > 1) write(wrapped);
+
+                if (!reducedMotion.matches) {
+                    fraction += elapsed * w /
+                        (mobile.matches ? 180000 : 90000);
 
                     const pixels = Math.floor(fraction);
 
                     if (pixels > 0) {
                         fraction -= pixels;
-                        automaticScroll = true;
-                        slider.scrollLeft += pixels;
-                        wrapScroll();
-                        automaticScroll = false;
+                        write(base + mod(slider.scrollLeft + pixels, w));
                     }
                 }
             }
@@ -429,6 +450,8 @@ if (exploreButton) {
             requestAnimationFrame(animate);
         }
 
+        setup();
+        mobile.addEventListener("change", setup);
         requestAnimationFrame(animate);
     }
 }
@@ -733,75 +756,6 @@ writingFolders.forEach((folder, index) => {
 });
 
 
-// WRITING PAGE — MOBILE FOLDER STACK
-
-const writingMobileSection = document.querySelector(".writing-collections");
-const writingMobileGrid = document.querySelector(".writing-grid");
-
-if (writingMobileSection && writingMobileGrid) {
-    const folders = [...writingMobileGrid.querySelectorAll("article")];
-    const clamp = (n) => Math.max(0, Math.min(1, n));
-    let frameRequested = false;
-
-    function updateWritingFolders() {
-        frameRequested = false;
-
-        if (window.innerWidth > 768) {
-            folders.forEach((folder) => {
-                folder.style.removeProperty("--folder-position");
-            });
-            return;
-        }
-
-        const sectionTop = writingMobileSection.getBoundingClientRect().top;
-        const firstHeight = folders[0].offsetHeight;
-        const secondHeight = folders[1].offsetHeight;
-
-        // Allow each folder to be read before the next overlaps it.
-        const progress = clamp((100 - sectionTop) / 1100);
-
-        const secondProgress = clamp((progress - 0.30) / 0.25);
-        const thirdProgress = clamp((progress - 0.35) / 0.25);
-
-        // Small initial gaps, calculated from actual folder heights.
-        const initialSecond = firstHeight + 16;
-        const initialThird = initialSecond + secondHeight + 16;
-
-        // Final stack leaves 45px of each previous folder visible.
-        const finalSecond = 45;
-        const finalThird = 90;
-
-        const positions = [
-            0,
-            initialSecond +
-                (finalSecond - initialSecond) * secondProgress,
-            initialThird +
-                (finalThird - initialThird) * thirdProgress
-        ];
-
-        folders.forEach((folder, index) => {
-            folder.style.setProperty(
-                "--folder-position",
-                `${positions[index]}px`
-            );
-        });
-    }
-
-    function requestWritingUpdate() {
-        if (frameRequested) return;
-
-        frameRequested = true;
-        requestAnimationFrame(updateWritingFolders);
-    }
-
-    window.addEventListener("scroll", requestWritingUpdate, {
-        passive: true
-    });
-
-    window.addEventListener("resize", requestWritingUpdate);
-
-    requestWritingUpdate();
-}
 
 // FOOTER — SLIDING LIQUID GLASS HIGHLIGHT
 
