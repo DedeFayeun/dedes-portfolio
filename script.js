@@ -321,15 +321,25 @@ if (exploreButton) {
         }
 
         function wrapScroll() {
-            const width = loopWidth();
-            if (width <= 0) return;
+    const width = loopWidth();
+    if (width <= 0) return;
 
-            if (slider.scrollLeft >= width) {
-                slider.scrollLeft -= width;
-            } else if (slider.scrollLeft < 0) {
-                slider.scrollLeft += width;
-            }
+    if (window.innerWidth <= 768) {
+        if (slider.scrollLeft >= width) {
+            slider.scrollTo({
+                left: slider.scrollLeft - width,
+                behavior: "instant"
+            });
         }
+        return;
+    }
+
+    if (slider.scrollLeft >= width) {
+        slider.scrollLeft -= width;
+    } else if (slider.scrollLeft < 0) {
+        slider.scrollLeft += width;
+    }
+}
 
         function pause() {
             pauseUntil = performance.now() + 2000;
