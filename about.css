@@ -493,3 +493,25 @@
     #magazineExploreLink:hover {
     color: #D98278;
     }
+
+/* MULTIVERSE — TABLET ALIGNMENT */
+
+@media (min-width: 769px) and (max-width: 1366px) 
+and (hover: none) {
+
+    .magazine-stack {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .magazine-stack .magazine {
+        position: relative;
+        top: auto;
+        left: auto;
+        flex: 0 1 290px;
+        min-width: 0;
+        transform: none;
+    }
+}
