@@ -404,31 +404,31 @@ header {
 }
 
 /* DEEP BURGUNDY */
-.nav-portfolio,
-.nav-portfolio:visited {
+.nav-links a.nav-portfolio,
+.nav-links a.nav-portfolio:visited {
     background-color: #24060A;
     color: #FFF9F5;
 }
 
 /* MUTED BURGUNDY */
-.nav-contact,
-.nav-contact:visited {
+.nav-links a.nav-contact,
+.nav-links a.nav-contact:visited {
     background-color: #783D48;
     color: #FFF9F5;
 }
 
 /* KEEP LINKS STABLE ON HOVER */
-.nav-portfolio:hover,
-.nav-contact:hover {
+.nav-links a.nav-portfolio:hover,
+.nav-links a.nav-contact:hover {
     transform: none;
     color: #FFF9F5;
 }
 
-.nav-portfolio:hover {
+.nav-links a.nav-portfolio:hover {
     background-color: #42121B;
 }
 
-.nav-contact:hover {
+.nav-links a.nav-contact:hover {
     background-color: #65303B;
 }
 

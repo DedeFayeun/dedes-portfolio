@@ -489,20 +489,22 @@
     text-decoration-thickness: 1px;
 }
 
-.publication-slider {
-    overflow-x: auto;
-    overflow-y: hidden;
-    touch-action: auto;
-    scroll-behavior: auto;
-    overscroll-behavior-x: none;
-}
-
 header:has(.nav-links.active) {
     border-radius: 22px;
     overflow: hidden;
     background: #FFF9F5;
 }
 
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .publication-slider {
+        overflow-x: auto;
+        overflow-y: hidden;
+        touch-action: auto;
+        scroll-behavior: auto;
+        overscroll-behavior-x: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

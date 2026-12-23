@@ -462,7 +462,7 @@
     }
 
     .portfolio-development {
-        padding: 45px 24px 80px;
+        padding: 80px 24px 80px;
     }
 
     .development-intro {
@@ -814,5 +814,11 @@
     .note-front,
     .note-curl {
         transition: none;
+    }
+}
+
+@media (min-width: 769px) and (pointer: coarse) {
+    .portfolio-development {
+        padding-top: 100px;
     }
 }

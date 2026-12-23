@@ -59,6 +59,9 @@ if (floatingNote && digitalExperiences) {
     toggleFloatingNote();
 }
 
+const touchMagazine = window.matchMedia(
+    "(max-width: 768px), (hover: none), (pointer: coarse)"
+);
 const magazineStack = document.getElementById("magazineStack");
 if (magazineStack) {
     const magazines = [...magazineStack.querySelectorAll(".magazine")];
@@ -125,7 +128,7 @@ if ("IntersectionObserver" in window) {
         entries.forEach((entry) => {
             if (
                 entry.isIntersecting &&
-                window.innerWidth <= 768
+                touchMagazine.matches
             ) {
                 magazineStack.classList.add("is-open");
             }
@@ -133,7 +136,7 @@ if ("IntersectionObserver" in window) {
     }, { threshold: 0.4 });
 
     magazineObserver.observe(magazineStack);
-} else if (window.innerWidth <= 768) {
+} else if (!touchMagazine.matches) {
     magazineStack.classList.add("is-open");
 }
 
@@ -299,9 +302,10 @@ if (exploreButton) {
     const track = slider?.querySelector(".publication-track");
     const first = track?.querySelector(".publication-card");
     const copy = track?.querySelector('.publication-card[aria-hidden="true"]');
-
     if (slider && first && copy) {
-        const mobile = window.matchMedia("(max-width: 768px)");
+        const mobile = window.matchMedia(
+    "(max-width: 768px), (hover: none), (pointer: coarse)"
+);
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const cards = [...track.querySelectorAll(".publication-card")];
 
@@ -538,7 +542,6 @@ if (scrollRevealHeadings.length > 0) {
 const bookIntro = document.querySelector(".book-intro");
 
 if (bookIntro) {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -557,7 +560,7 @@ if (bookIntro) {
         returningFromAnotherPage = false;
     }
 
-    if (!isMobile || reducedMotion || (returningFromAnotherPage && !isRefresh)) {
+    if (reducedMotion || (returningFromAnotherPage && !isRefresh)) {
         bookIntro.classList.add("is-finished");
     } else {
         setTimeout(() => {

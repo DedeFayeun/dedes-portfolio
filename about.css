@@ -305,12 +305,14 @@
     }
 
     .about-interests {
-        padding: 45px 6% 60px;
-    }
+    padding: 45px 6% 60px;
+}
 
-    
-    
-/* MAGAZINE STACK — MOBILE */
+}
+
+/* MAGAZINE STACK — MOBILE AND TABLET */
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
 
 .magazine-section {
     padding: 25px 0 10px;
